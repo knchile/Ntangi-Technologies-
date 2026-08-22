@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { ArrowUpRight } from "lucide-react";
 import { Container } from "@/components/ui/container";
 import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
 import { CTASection } from "@/components/sections/cta-section";
 import { projects, getProjectBySlug } from "@/lib/data/projects";
 
@@ -46,6 +48,17 @@ export default async function CaseStudyPage({
             {project.client}
           </h1>
           <p className="mt-5 text-lg leading-relaxed text-ink-600">{project.summary}</p>
+          {project.liveUrl && (
+            <Button
+              href={project.liveUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              variant="outline"
+              className="mt-7"
+            >
+              Visit live site <ArrowUpRight className="h-4 w-4" />
+            </Button>
+          )}
         </Container>
       </section>
 
