@@ -1,0 +1,124 @@
+@import "tailwindcss";
+
+/*
+  Ntangi Technologies design tokens.
+  Colors are derived from the brand mark (green → gold circuit ring).
+  This is a single, deliberate light theme — not a dark-mode toggle site.
+*/
+@theme {
+  --font-display: var(--font-space-grotesk), "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-inter), "Inter", ui-sans-serif, system-ui, sans-serif;
+
+  /* Brand green */
+  --color-green-50: #eef7ee;
+  --color-green-100: #d6edd6;
+  --color-green-200: #aedbae;
+  --color-green-300: #7fc382;
+  --color-green-400: #56a85b;
+  --color-green-500: #3f9647;
+  --color-green-600: #2f7a38;
+  --color-green-700: #26602c;
+  --color-green-800: #1e4a23;
+  --color-green-900: #17381b;
+
+  /* Brand gold */
+  --color-gold-50: #fcf5e7;
+  --color-gold-100: #f7e8c7;
+  --color-gold-200: #efd08d;
+  --color-gold-300: #e4b85b;
+  --color-gold-400: #d9a83e;
+  --color-gold-500: #c6931f;
+  --color-gold-600: #a4790f;
+  --color-gold-700: #7d5c0c;
+  --color-gold-800: #56400a;
+  --color-gold-900: #362808;
+
+  /* Ink neutrals */
+  --color-ink-50: #f7f7f7;
+  --color-ink-100: #eeefef;
+  --color-ink-200: #dbdddd;
+  --color-ink-300: #b8bbbb;
+  --color-ink-400: #8d9095;
+  --color-ink-500: #6b6f73;
+  --color-ink-600: #4a4a4a;
+  --color-ink-700: #34373b;
+  --color-ink-800: #202327;
+  --color-ink-900: #15171a;
+
+  --shadow-card: 0 1px 2px rgba(21, 23, 26, 0.04), 0 8px 24px -12px rgba(21, 23, 26, 0.12);
+  --shadow-card-hover: 0 4px 10px rgba(21, 23, 26, 0.06), 0 16px 36px -14px rgba(21, 23, 26, 0.18);
+
+  --animate-fade-up: fade-up 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
+  --animate-marquee: marquee 32s linear infinite;
+
+  @keyframes fade-up {
+    from {
+      opacity: 0;
+      transform: translateY(14px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  @keyframes marquee {
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(-50%);
+    }
+  }
+}
+
+:root {
+  --background: #ffffff;
+  --foreground: var(--color-ink-900);
+}
+
+* {
+  border-color: var(--color-ink-200);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+}
+
+::selection {
+  background: var(--color-green-200);
+  color: var(--color-green-900);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-green-600);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+.font-feature-tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
