@@ -24,10 +24,14 @@ export function Navbar() {
   const navRef = useRef<HTMLElement>(null);
   const pathname = usePathname();
 
-  useEffect(() => {
+  // Close any open menu when the route changes. Adjusting state during
+  // render (rather than in an effect) avoids an extra render pass.
+  const [prevPathname, setPrevPathname] = useState(pathname);
+  if (pathname !== prevPathname) {
+    setPrevPathname(pathname);
     setOpenMenu(null);
     setMobileOpen(false);
-  }, [pathname]);
+  }
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 8);
@@ -104,7 +108,7 @@ export function Navbar() {
 
         <button
           type="button"
-          className="inline-flex h-10 w-10 items-center justify-center rounded-md text-ink-900 lg:hidden"
+          className="-mr-2 inline-flex h-11 w-11 items-center justify-center rounded-md text-ink-900 lg:hidden"
           aria-label={mobileOpen ? "Close menu" : "Open menu"}
           aria-expanded={mobileOpen}
           onClick={() => setMobileOpen((v) => !v)}

@@ -15,7 +15,7 @@ export function TrustStrip() {
         <div className="pointer-events-none absolute inset-y-0 right-0 z-10 w-16 bg-gradient-to-l from-ink-50 to-transparent sm:w-32" />
         <div className="flex w-max animate-marquee items-center gap-10 motion-reduce:animate-none">
           {loop.map((ind, i) => (
-            <span key={`${ind.slug}-${i}`} className="whitespace-nowrap text-lg font-semibold text-ink-300">
+            <span key={`${ind.slug}-${i}`} className="whitespace-nowrap text-lg font-semibold text-ink-500">
               {ind.name}
             </span>
           ))}

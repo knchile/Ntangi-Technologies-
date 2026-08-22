@@ -36,7 +36,7 @@ export function WhyNtangi() {
             {reasons.map((r, i) => (
               <div key={r.title} className="grid gap-2 py-6 sm:grid-cols-12 sm:gap-6">
                 <dt className="sm:col-span-4">
-                  <span className="mr-2 font-display text-sm text-ink-300">{String(i + 1).padStart(2, "0")}</span>
+                  <span className="mr-2 font-display text-sm text-ink-500">{String(i + 1).padStart(2, "0")}</span>
                   <span className="font-display text-base font-semibold text-ink-900">{r.title}</span>
                 </dt>
                 <dd className="text-sm leading-relaxed text-ink-600 sm:col-span-8">{r.description}</dd>

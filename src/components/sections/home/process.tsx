@@ -18,7 +18,7 @@ export function Process() {
               key={step.number}
               className="relative border-t border-ink-200 py-6 pr-6 lg:border-t-0 lg:border-l lg:py-0 lg:pl-6 lg:pt-0 first:lg:border-l-0 first:lg:pl-0"
             >
-              <span className="font-display text-3xl font-semibold text-green-200">{step.number}</span>
+              <span className="font-display text-3xl font-semibold text-green-500">{step.number}</span>
               <h3 className="mt-3 font-display text-lg font-semibold text-ink-900">{step.title}</h3>
               <p className="mt-2 text-sm leading-relaxed text-ink-600">{step.description}</p>
             </div>

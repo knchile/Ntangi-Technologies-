@@ -39,7 +39,7 @@ export function ProjectCard({ project, featured = false }: { project: CaseStudy;
         </span>
       </div>
       <div className="flex flex-1 flex-col justify-center p-6">
-        {project.year && <p className="text-xs font-semibold uppercase tracking-wide text-gold-600">{project.year}</p>}
+        {project.year && <p className="text-xs font-semibold uppercase tracking-wide text-gold-700">{project.year}</p>}
         <h3 className="mt-1 font-display text-lg font-semibold text-ink-900">{project.client}</h3>
         <p className="mt-2 text-sm leading-relaxed text-ink-600">{project.summary}</p>
         <span className="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-green-700">

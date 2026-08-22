@@ -43,7 +43,7 @@ export function BuildShowcase() {
         <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {items.map((item) => (
             <div key={item.title} className="rounded-lg border border-ink-200 bg-white p-5">
-              <span className="text-[11px] font-semibold uppercase tracking-wide text-gold-600">{item.category}</span>
+              <span className="text-[11px] font-semibold uppercase tracking-wide text-gold-700">{item.category}</span>
               <h3 className="mt-2 font-display text-base font-semibold text-ink-900">{item.title}</h3>
               <p className="mt-1.5 text-sm leading-relaxed text-ink-600">{item.description}</p>
             </div>

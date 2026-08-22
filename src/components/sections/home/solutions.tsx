@@ -31,7 +31,7 @@ export function Solutions() {
                 className="group relative flex flex-col rounded-xl border border-ink-200 p-6 transition-all hover:-translate-y-0.5 hover:border-green-300 hover:shadow-card"
               >
                 <div className="flex items-start justify-between">
-                  <span className="font-display text-sm font-semibold text-ink-300">{String(i + 1).padStart(2, "0")}</span>
+                  <span className="font-display text-sm font-semibold text-ink-500">{String(i + 1).padStart(2, "0")}</span>
                   <ArrowUpRight className="h-4 w-4 text-ink-300 transition-colors group-hover:text-green-600" />
                 </div>
                 <h3 className="mt-5 font-display text-lg font-semibold text-ink-900">{cat.name}</h3>
