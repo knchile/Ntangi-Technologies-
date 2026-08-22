@@ -10,9 +10,9 @@ export const siteConfig = {
 
   contact: {
     email: "sales@ntangitech.com",
-    phoneDisplay: "+260 97 440 3907",
-    phoneE164: "+260974403907",
-    whatsappHref: "https://wa.me/260974403907",
+    phoneDisplay: "+260 97 440 3007",
+    phoneE164: "+260974403007",
+    whatsappHref: "https://wa.me/260974403007",
   },
 
   nav: {
