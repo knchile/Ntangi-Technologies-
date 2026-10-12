@@ -6,7 +6,7 @@ import { usePathname } from "next/navigation";
 import { ChevronDown, Menu, X, ArrowRight } from "lucide-react";
 import { Logo } from "@/components/ui/logo";
 import { Button } from "@/components/ui/button";
-import { categories, services } from "@/lib/data/services";
+import { categories, services, serviceHref } from "@/lib/data/services";
 import { industries } from "@/lib/data/industries";
 import { siteConfig } from "@/lib/site-config";
 import { cn } from "@/lib/utils";
@@ -170,7 +170,7 @@ function SolutionsPanel() {
               .map((s) => (
                 <li key={s.slug}>
                   <Link
-                    href={`/services/${s.slug}`}
+                    href={serviceHref(s)}
                     className="text-sm text-ink-700 transition-colors hover:text-green-700"
                   >
                     {s.name}
@@ -227,7 +227,7 @@ function MobileMenu() {
                 .map((s) => (
                   <Link
                     key={s.slug}
-                    href={`/services/${s.slug}`}
+                    href={serviceHref(s)}
                     className="block rounded-md px-3 py-2.5 text-[0.9375rem] text-ink-700"
                   >
                     {s.name}

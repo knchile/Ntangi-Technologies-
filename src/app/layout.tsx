@@ -33,6 +33,8 @@ export const metadata: Metadata = {
     "business management systems Zambia",
     "digital transformation Zambia",
     "technology company Zambia",
+    "farm mapping Zambia",
+    "GPS farm survey Zambia",
   ],
   authors: [{ name: siteConfig.name }],
   creator: siteConfig.name,

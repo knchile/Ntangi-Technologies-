@@ -2,7 +2,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { Mail, Phone, ArrowUpRight } from "lucide-react";
 import { Container } from "@/components/ui/container";
-import { services, categories } from "@/lib/data/services";
+import { services, categories, serviceHref } from "@/lib/data/services";
 import { industries } from "@/lib/data/industries";
 import { siteConfig } from "@/lib/site-config";
 
@@ -38,11 +38,11 @@ export function Footer() {
           <div className="col-span-1 lg:col-span-3">
             <h3 className="text-xs font-semibold uppercase tracking-wide text-white">Solutions</h3>
             <ul className="mt-4 space-y-2.5">
-              {categories.slice(0, 6).map((c) => {
+              {categories.map((c) => {
                 const first = services.find((s) => s.category === c.name);
                 return (
                   <li key={c.name}>
-                    <Link href={first ? `/services/${first.slug}` : "/services"} className="text-sm text-ink-400 transition-colors hover:text-white">
+                    <Link href={first ? serviceHref(first) : "/services"} className="text-sm text-ink-400 transition-colors hover:text-white">
                       {c.name}
                     </Link>
                   </li>

@@ -4,12 +4,12 @@ import { ArrowUpRight } from "lucide-react";
 import { Container } from "@/components/ui/container";
 import { SectionHeader } from "@/components/ui/section-header";
 import { CTASection } from "@/components/sections/cta-section";
-import { categories, services } from "@/lib/data/services";
+import { categories, services, serviceHref } from "@/lib/data/services";
 import { cn } from "@/lib/utils";
 
 const title = "Solutions & Services";
 const description =
-  "Websites, software, mobile apps, business systems, digital transformation, media technology, learning platforms and technology consulting — from Ntangi Technologies.";
+  "Websites, software, mobile apps, business systems, digital transformation, media technology, learning platforms, technology consulting and GPS farm mapping — from Ntangi Technologies.";
 
 export const metadata: Metadata = {
   title,
@@ -52,7 +52,7 @@ export default function ServicesPage() {
                     catServices.length > 1 ? (
                       <Link
                         key={s.slug}
-                        href={`/services/${s.slug}`}
+                        href={serviceHref(s)}
                         className="group flex flex-col justify-between rounded-lg border border-ink-200 bg-white p-5 transition-all hover:-translate-y-0.5 hover:border-green-300 hover:shadow-card"
                       >
                         <div>
@@ -66,7 +66,7 @@ export default function ServicesPage() {
                     ) : (
                       <Link
                         key={s.slug}
-                        href={`/services/${s.slug}`}
+                        href={serviceHref(s)}
                         className="group flex w-full flex-col justify-between gap-4 rounded-lg border border-ink-200 bg-white p-6 transition-all hover:-translate-y-0.5 hover:border-green-300 hover:shadow-card sm:flex-row sm:items-center"
                       >
                         <div>

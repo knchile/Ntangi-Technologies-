@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import { Hero } from "@/components/sections/home/hero";
+import { FarmMapFeature } from "@/components/sections/home/farmmap-feature";
+import { Platforms } from "@/components/sections/home/platforms";
 import { TrustStrip } from "@/components/sections/home/trust-strip";
 import { Problem } from "@/components/sections/home/problem";
 import { Solutions } from "@/components/sections/home/solutions";
@@ -21,9 +23,11 @@ export default function Home() {
   return (
     <>
       <Hero />
+      <FarmMapFeature />
       <TrustStrip />
       <Problem />
       <Solutions />
+      <Platforms />
       <BuildShowcase />
       <FeaturedWork />
       <Process />

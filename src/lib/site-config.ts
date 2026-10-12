@@ -3,7 +3,7 @@ export const siteConfig = {
   shortName: "Ntangi",
   tagline: "Technology that moves your business forward.",
   description:
-    "Ntangi Technologies is a Zambian technology company that designs and builds websites, software, mobile apps and digital systems that help businesses, organisations and institutions operate better, serve customers and grow.",
+    "Ntangi Technologies is a Zambian technology company that designs and builds websites, software, mobile apps and digital systems for businesses and institutions, and runs its own platforms for online learning, event ticketing and GPS farm mapping.",
   url: "https://www.ntangitech.com",
   locale: "en_ZM",
   country: "Zambia",

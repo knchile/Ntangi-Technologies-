@@ -4,7 +4,8 @@ export type ServiceCategory =
   | "Digital Transformation"
   | "Media Technology"
   | "Learning Technology"
-  | "Technology Consulting";
+  | "Technology Consulting"
+  | "Land & Farm Mapping";
 
 export type Service = {
   slug: string;
@@ -16,9 +17,11 @@ export type Service = {
   deliverables: { title: string; description: string }[];
   goodFor: string[];
   relatedSlugs: string[];
+  /** Set when the service has its own landing page instead of /services/[slug]. */
+  href?: string;
 };
 
-export const categories: { name: ServiceCategory; description: string }[] = [
+export const categories: { name: ServiceCategory; description: string; featuredOnHome?: boolean }[] = [
   {
     name: "Digital Products",
     description: "Websites, web applications and mobile apps that represent your business well and work for customers.",
@@ -42,6 +45,11 @@ export const categories: { name: ServiceCategory; description: string }[] = [
   {
     name: "Technology Consulting",
     description: "Independent advice on what to build, buy or fix before you spend a cent.",
+  },
+  {
+    name: "Land & Farm Mapping",
+    description: "GPS mapping of farm boundaries and true hectares for owners, buyers and cooperatives.",
+    featuredOnHome: true,
   },
 ];
 
@@ -212,7 +220,31 @@ export const services: Service[] = [
     goodFor: ["Leadership teams", "Organisations planning a digital project", "Boards & institutions"],
     relatedSlugs: ["digital-transformation", "business-systems"],
   },
+  {
+    slug: "farm-mapping",
+    category: "Land & Farm Mapping",
+    name: "FarmMap GPS Farm Mapping",
+    headline: "GPS farm mapping: know exactly what land you own",
+    dek: "We walk your farm boundary with a GNSS receiver and give you the true size in hectares, a printed boundary map and a Google Earth file. From K2,000 per farm for groups.",
+    problems: [
+      "Your farm has never been properly measured",
+      "You're buying a farm and want to check it before you pay",
+      "A lender or outgrower scheme wants verified hectares",
+    ],
+    deliverables: [
+      { title: "Farm Map", description: "Boundary, true hectares, printed A3 map and KML file." },
+      { title: "Farm Purchase Report", description: "Location check, measured boundary and access route for buyers." },
+      { title: "Cooperative mapping", description: "Group rates, member maps and a block map." },
+    ],
+    goodFor: ["Farm owners", "Farm buyers", "Cooperatives", "Outgrower schemes"],
+    relatedSlugs: [],
+    href: "/farm-mapping",
+  },
 ];
+
+export function serviceHref(service: Pick<Service, "slug" | "href">) {
+  return service.href ?? `/services/${service.slug}`;
+}
 
 export function getServiceBySlug(slug: string) {
   return services.find((s) => s.slug === slug);

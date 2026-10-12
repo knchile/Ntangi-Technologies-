@@ -3,7 +3,7 @@ import { ArrowUpRight } from "lucide-react";
 import { Container } from "@/components/ui/container";
 import { SectionHeader } from "@/components/ui/section-header";
 import { Button } from "@/components/ui/button";
-import { categories, services } from "@/lib/data/services";
+import { categories, services, serviceHref } from "@/lib/data/services";
 
 export function Solutions() {
   return (
@@ -21,13 +21,13 @@ export function Solutions() {
         </div>
 
         <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {categories.map((cat, i) => {
+          {categories.filter((cat) => !cat.featuredOnHome).map((cat, i) => {
             const catServices = services.filter((s) => s.category === cat.name);
             const primary = catServices[0];
             return (
               <Link
                 key={cat.name}
-                href={primary ? `/services/${primary.slug}` : "/services"}
+                href={primary ? serviceHref(primary) : "/services"}
                 className="group relative flex flex-col rounded-xl border border-ink-200 p-6 transition-all hover:-translate-y-0.5 hover:border-green-300 hover:shadow-card"
               >
                 <div className="flex items-start justify-between">

@@ -15,9 +15,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${base}/about`, lastModified: now, changeFrequency: "monthly", priority: 0.6 },
     { url: `${base}/contact`, lastModified: now, changeFrequency: "yearly", priority: 0.7 },
     { url: `${base}/start-project`, lastModified: now, changeFrequency: "yearly", priority: 0.9 },
+    { url: `${base}/farm-mapping`, lastModified: now, changeFrequency: "monthly", priority: 0.9 },
   ];
 
-  const serviceRoutes: MetadataRoute.Sitemap = services.map((s) => ({
+  const serviceRoutes: MetadataRoute.Sitemap = services.filter((s) => !s.href).map((s) => ({
     url: `${base}/services/${s.slug}`,
     lastModified: now,
     changeFrequency: "monthly",

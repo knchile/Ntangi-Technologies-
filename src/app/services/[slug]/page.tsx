@@ -1,17 +1,17 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import Script from "next/script";
-import { notFound } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 import { ArrowRight, Check } from "lucide-react";
 import { Container } from "@/components/ui/container";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { CTASection } from "@/components/sections/cta-section";
-import { services, getServiceBySlug } from "@/lib/data/services";
+import { services, getServiceBySlug, serviceHref } from "@/lib/data/services";
 import { siteConfig } from "@/lib/site-config";
 
 export function generateStaticParams() {
-  return services.map((s) => ({ slug: s.slug }));
+  return services.filter((s) => !s.href).map((s) => ({ slug: s.slug }));
 }
 
 export async function generateMetadata({
@@ -38,6 +38,7 @@ export default async function ServiceDetailPage({
   const { slug } = await params;
   const service = getServiceBySlug(slug);
   if (!service) notFound();
+  if (service.href) redirect(service.href);
 
   const related = service.relatedSlugs
     .map((s) => services.find((svc) => svc.slug === s))
@@ -130,7 +131,7 @@ export default async function ServiceDetailPage({
               {related.map((r) => (
                 <Link
                   key={r.slug}
-                  href={`/services/${r.slug}`}
+                  href={serviceHref(r)}
                   className="group flex items-center justify-between rounded-lg border border-ink-200 p-5 transition-colors hover:border-green-300"
                 >
                   <div>
