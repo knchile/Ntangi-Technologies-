@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useForm, type SubmitHandler } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { CheckCircle2, Loader2, MessageCircle } from "lucide-react";
@@ -13,6 +13,21 @@ import { whatsappLink } from "@/lib/whatsapp";
 export function ProjectForm() {
   const [status, setStatus] = useState<"idle" | "success" | "error">("idle");
   const [sent, setSent] = useState<ProjectInput | null>(null);
+
+  const sentWhatsApp = sent
+    ? whatsappLink(
+        `Hello Ntangi Technologies, I've just sent a quote request on your website.\nName: ${sent.name}\nCompany: ${sent.company}\nI need: ${sent.need}\nBudget: ${sent.budget}\nTimeline: ${sent.timeline}\n\n${sent.description}`
+      )
+    : null;
+
+  // After a successful request, take the visitor into WhatsApp with their
+  // details typed in, so the conversation starts straight away. The button
+  // on the thank-you screen stays as a fallback if this is blocked.
+  useEffect(() => {
+    if (status !== "success" || !sentWhatsApp) return;
+    const timer = window.setTimeout(() => window.location.assign(sentWhatsApp), 1500);
+    return () => window.clearTimeout(timer);
+  }, [status, sentWhatsApp]);
   const {
     register,
     handleSubmit,
@@ -47,15 +62,13 @@ export function ProjectForm() {
         <CheckCircle2 className="h-9 w-9 text-green-700" />
         <h3 className="font-display text-xl font-semibold text-ink-900">Thanks — we&apos;ve got it.</h3>
         <p className="text-sm leading-relaxed text-ink-600">
-          We review every request personally and will reply within one business day. Want a faster answer?
-          Send the same details to us on WhatsApp.
+          Opening WhatsApp so you can send us the same details and get a faster answer. If it doesn&apos;t open,
+          tap the button below. We&apos;ll also reply within one business day.
         </p>
         <div className="mt-2 flex flex-wrap gap-3">
-          {sent && (
+          {sentWhatsApp && (
             <Button
-              href={whatsappLink(
-                `Hello Ntangi Technologies, I've just sent a quote request on your website.\nName: ${sent.name}\nCompany: ${sent.company}\nI need: ${sent.need}\nBudget: ${sent.budget}\nTimeline: ${sent.timeline}\n\n${sent.description}`
-              )}
+              href={sentWhatsApp}
               target="_blank"
               rel="noopener noreferrer"
             >
