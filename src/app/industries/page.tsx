@@ -43,7 +43,7 @@ export default function IndustriesPage() {
                   <p className="mt-3 text-ink-600">{ind.summary}</p>
                 </div>
                 <div className="lg:col-span-8">
-                  <p className="text-xs font-semibold uppercase tracking-wide text-ink-400">What we typically build</p>
+                  <p className="text-sm font-semibold text-ink-500">What we typically build</p>
                   <div className="mt-3 flex flex-wrap gap-2">
                     {ind.needs.map((n) => (
                       <Badge key={n} variant="green">

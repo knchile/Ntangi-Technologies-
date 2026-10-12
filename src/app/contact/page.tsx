@@ -19,8 +19,8 @@ export default function ContactPage() {
     <section className="py-16 sm:py-24">
       <Container className="grid gap-12 lg:grid-cols-12 lg:gap-10">
         <div className="lg:col-span-5">
-          <p className="mb-4 text-sm font-semibold uppercase tracking-[0.14em] text-green-700">Contact</p>
-          <h1 className="font-display text-4xl font-semibold tracking-tight text-balance text-ink-900 sm:text-5xl">
+          <p className="mb-4 text-base font-semibold text-green-700">Contact</p>
+          <h1 className="font-display text-4xl font-bold tracking-[-0.03em] text-balance text-forest-950 sm:text-5xl">
             Let&apos;s talk.
           </h1>
           <p className="mt-5 text-lg leading-relaxed text-ink-600">
@@ -37,7 +37,7 @@ export default function ContactPage() {
                 <Mail className="h-5 w-5" />
               </span>
               <div>
-                <p className="text-xs font-semibold uppercase tracking-wide text-ink-400">Email</p>
+                <p className="text-sm font-semibold text-ink-500">Email</p>
                 <p className="text-sm font-semibold text-ink-900">{siteConfig.contact.email}</p>
               </div>
             </a>
@@ -49,7 +49,7 @@ export default function ContactPage() {
                 <Phone className="h-5 w-5" />
               </span>
               <div>
-                <p className="text-xs font-semibold uppercase tracking-wide text-ink-400">Phone</p>
+                <p className="text-sm font-semibold text-ink-500">Phone</p>
                 <p className="text-sm font-semibold text-ink-900">{siteConfig.contact.phoneDisplay}</p>
               </div>
             </a>
@@ -63,7 +63,7 @@ export default function ContactPage() {
                 <MessageCircle className="h-5 w-5" />
               </span>
               <div>
-                <p className="text-xs font-semibold uppercase tracking-wide text-ink-400">WhatsApp</p>
+                <p className="text-sm font-semibold text-ink-500">WhatsApp</p>
                 <p className="text-sm font-semibold text-ink-900">Chat with us directly</p>
               </div>
             </a>

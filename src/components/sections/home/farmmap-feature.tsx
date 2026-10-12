@@ -13,11 +13,11 @@ const points = [
 
 export function FarmMapFeature() {
   return (
-    <section id="farmmap" className="scroll-mt-20 border-b border-green-900 bg-green-900 text-white">
+    <section id="farmmap" className="scroll-mt-20 bg-forest-900 text-white">
       <Container className="grid items-center gap-10 py-16 sm:py-20 lg:grid-cols-2 lg:gap-12">
         <div>
-          <p className="text-sm font-semibold uppercase tracking-[0.14em] text-gold-300">New · FarmMap</p>
-          <h2 className="mt-4 font-display text-3xl font-semibold tracking-tight text-balance sm:text-4xl">
+          <p className="text-base font-semibold text-gold-300">New from Ntangi: FarmMap</p>
+          <h2 className="mt-3 font-display text-3xl font-bold tracking-[-0.02em] text-balance sm:text-5xl">
             GPS farm mapping: know exactly what land you own.
           </h2>
           <p className="mt-5 max-w-xl text-lg leading-relaxed text-green-100">
@@ -41,7 +41,7 @@ export function FarmMapFeature() {
             </Button>
           </div>
         </div>
-        <div className="rounded-2xl bg-green-800/60 p-4 sm:p-6">
+        <div className="rounded-2xl bg-forest-800 p-4 sm:p-6">
           <FarmMapIllustration />
         </div>
       </Container>

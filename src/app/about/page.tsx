@@ -1,12 +1,14 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { Container } from "@/components/ui/container";
 import { SectionHeader } from "@/components/ui/section-header";
 import { CTASection } from "@/components/sections/cta-section";
 import { processSteps } from "@/lib/data/process";
+import { family } from "@/lib/data/family";
 
 const title = "About Us";
 const description =
-  "Ntangi Technologies is a Zambian technology company designing and building digital products and systems for businesses, organisations and institutions across Africa.";
+  "Ntangi Technologies is a Zambian technology company: we build websites, apps and business systems, and run Ntangiversity, ZedTix and FarmMap.";
 
 export const metadata: Metadata = {
   title,
@@ -37,27 +39,55 @@ const beliefs = [
 export default function AboutPage() {
   return (
     <>
-      <section className="border-b border-ink-100 py-16 sm:py-24">
-        <Container className="max-w-3xl">
-          <p className="mb-4 text-sm font-semibold uppercase tracking-[0.14em] text-green-700">About Ntangi Technologies</p>
-          <h1 className="font-display text-4xl font-semibold tracking-tight text-balance text-ink-900 sm:text-5xl">
-            We build the technology behind better-run businesses.
+      <section className="bg-forest-950 text-white">
+        <Container className="py-14 sm:py-20">
+          <h1 className="max-w-3xl font-display text-4xl font-bold leading-[1.05] tracking-[-0.03em] text-balance sm:text-6xl">
+            One Zambian company behind the technology you use
           </h1>
-          <p className="mt-6 text-lg leading-relaxed text-ink-600">
-            Ntangi Technologies is a Zambian technology company that designs and builds websites, software,
-            mobile apps and digital systems for businesses, organisations and institutions across Africa.
-            We work across the full range of what a modern organisation needs digitally — from a company
-            website to the management system that runs its operations behind the scenes.
+          <p className="mt-6 max-w-2xl text-lg leading-relaxed text-green-100/85 sm:text-xl">
+            Ntangi Technologies is a Lusaka-based technology company. We build websites, apps and business
+            systems for businesses and institutions, and we run our own platforms: Ntangiversity for online
+            learning, ZedTix for event ticketing and FarmMap for GPS farm mapping.
           </p>
-          <p className="mt-4 text-lg leading-relaxed text-ink-600">
-            We&apos;re not a web design shop that also does &quot;a bit of software.&quot; Technology is the
-            whole business — which means when you bring us a problem, we can solve it whether the answer is
-            a website, an app, a management system, or all three working together.
+          <p className="mt-4 max-w-2xl text-lg leading-relaxed text-green-100/85 sm:text-xl">
+            Running our own products every day keeps us honest about what it takes to make technology work for
+            real customers in Zambia: mobile money, patchy data, busy phones and people who need answers fast.
           </p>
         </Container>
       </section>
 
-      <section className="border-b border-ink-100 bg-ink-50 py-16 sm:py-20">
+      <section className="py-16 sm:py-20">
+        <Container>
+          <h2 className="font-display text-3xl font-bold tracking-[-0.02em] text-forest-950 sm:text-4xl">The Ntangi family</h2>
+          <p className="mt-3 max-w-2xl text-lg text-ink-600">
+            Ntangi Technologies is the parent company. Each part of the family serves a different need.
+          </p>
+          <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+            {family.map((f) => {
+              const inner = (
+                <>
+                  <p className="text-sm font-semibold text-gold-700">{f.role}</p>
+                  <h3 className="mt-1 font-display text-xl font-semibold text-ink-900">{f.name}</h3>
+                  <p className="mt-2 flex-1 text-[0.9375rem] leading-relaxed text-ink-600">{f.description}</p>
+                  <span className="mt-5 text-sm font-bold text-green-700">{f.linkLabel}</span>
+                </>
+              );
+              const cls = "flex flex-col rounded-2xl border border-ink-200 p-6 transition-colors hover:border-green-400";
+              return f.external ? (
+                <a key={f.id} href={f.href} target="_blank" rel="noopener noreferrer" className={cls}>
+                  {inner}
+                </a>
+              ) : (
+                <Link key={f.id} href={f.href} className={cls}>
+                  {inner}
+                </Link>
+              );
+            })}
+          </div>
+        </Container>
+      </section>
+
+      <section className="bg-mist-50 py-16 sm:py-20">
         <Container className="grid gap-10 lg:grid-cols-12 lg:gap-8">
           <div className="lg:col-span-4">
             <SectionHeader eyebrow="What we believe" title="How we think about the work" />

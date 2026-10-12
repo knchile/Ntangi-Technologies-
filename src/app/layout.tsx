@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
-import { Space_Grotesk, Inter } from "next/font/google";
+import { Space_Grotesk, Manrope } from "next/font/google";
 import Script from "next/script";
 import "./globals.css";
 import { siteConfig } from "@/lib/site-config";
 import { Navbar } from "@/components/layout/navbar";
 import { Footer } from "@/components/layout/footer";
+import { MobileActionBar } from "@/components/layout/mobile-action-bar";
 
 const spaceGrotesk = Space_Grotesk({
   variable: "--font-space-grotesk",
@@ -12,16 +13,16 @@ const spaceGrotesk = Space_Grotesk({
   weight: ["500", "600", "700"],
 });
 
-const inter = Inter({
-  variable: "--font-inter",
+const manrope = Manrope({
+  variable: "--font-manrope",
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
+  weight: ["400", "500", "600", "700", "800"],
 });
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
   title: {
-    default: `${siteConfig.name} — Technology That Moves Your Business Forward`,
+    default: `${siteConfig.name} — Websites, Software & Digital Services in Zambia`,
     template: `%s | ${siteConfig.name}`,
   },
   description: siteConfig.description,
@@ -43,13 +44,13 @@ export const metadata: Metadata = {
     locale: siteConfig.locale,
     url: siteConfig.url,
     siteName: siteConfig.name,
-    title: `${siteConfig.name} — Technology That Moves Your Business Forward`,
+    title: `${siteConfig.name} — Websites, Software & Digital Services in Zambia`,
     description: siteConfig.description,
     images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: siteConfig.name }],
   },
   twitter: {
     card: "summary_large_image",
-    title: `${siteConfig.name} — Technology That Moves Your Business Forward`,
+    title: `${siteConfig.name} — Websites, Software & Digital Services in Zambia`,
     description: siteConfig.description,
     images: ["/opengraph-image"],
   },
@@ -83,9 +84,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${spaceGrotesk.variable} ${inter.variable} h-full antialiased`}
+      className={`${spaceGrotesk.variable} ${manrope.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col bg-white text-ink-900">
+      <body className="min-h-full flex flex-col bg-white pb-[4.25rem] text-ink-900 lg:pb-0">
         <Script
           id="organization-schema"
           type="application/ld+json"
@@ -102,6 +103,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           {children}
         </main>
         <Footer />
+        <MobileActionBar />
       </body>
     </html>
   );

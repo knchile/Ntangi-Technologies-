@@ -51,7 +51,7 @@ export default function WorkPage() {
             <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {buildExamples.slice(0, 6).map((item) => (
                 <div key={item.title} className="rounded-lg border border-ink-200 bg-white p-6">
-                  <span className="text-[11px] font-semibold uppercase tracking-wide text-gold-700">{item.category}</span>
+                  <span className="text-sm font-semibold text-gold-700">{item.category}</span>
                   <h3 className="mt-2 font-display text-base font-semibold text-ink-900">{item.title}</h3>
                   <p className="mt-2 text-sm leading-relaxed text-ink-600">{item.description}</p>
                 </div>
@@ -59,7 +59,7 @@ export default function WorkPage() {
             </div>
             <div className="mt-10 flex justify-center">
               <Button href="/start-project">
-                Start a Project Like This <ArrowRight className="h-4 w-4" />
+                Get a quote for something like this <ArrowRight className="h-4 w-4" />
               </Button>
             </div>
           </Container>

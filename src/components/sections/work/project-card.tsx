@@ -1,58 +1,55 @@
 import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
 import type { CaseStudy } from "@/lib/data/projects";
 import { cn } from "@/lib/utils";
 
-const covers = [
-  "from-green-700 via-green-600 to-gold-500",
-  "from-ink-900 via-ink-800 to-green-700",
-  "from-gold-600 via-gold-500 to-green-600",
-];
-
-export function ProjectCard({ project, featured = false }: { project: CaseStudy; featured?: boolean }) {
-  const cover = covers[Math.abs(hash(project.slug)) % covers.length];
-  const initials = project.client
-    .split(" ")
-    .map((w) => w[0])
-    .slice(0, 2)
-    .join("")
-    .toUpperCase();
+/**
+ * A case-study card. The top shows the project's real web address in a
+ * browser frame (or its category when it has no public site), never a
+ * made-up screenshot.
+ */
+export function ProjectCard({ project, className }: { project: CaseStudy; className?: string }) {
+  const domain = project.liveUrl?.replace(/^https?:\/\//, "").replace(/\/$/, "");
 
   return (
-    <Link
-      href={`/work/${project.slug}`}
-      className={cn(
-        "group flex flex-col overflow-hidden rounded-xl border border-ink-200 transition-all hover:-translate-y-0.5 hover:shadow-card-hover",
-        featured && "lg:col-span-2 lg:row-span-1 lg:flex-row"
-      )}
-    >
-      <div
-        className={cn(
-          "relative flex aspect-[16/10] items-center justify-center bg-gradient-to-br p-8",
-          cover,
-          featured && "lg:aspect-auto lg:w-2/5"
-        )}
-      >
-        <span className="font-display text-5xl font-semibold text-white/25">{initials}</span>
-        <span className="absolute right-4 top-4 rounded-full bg-white/15 px-3 py-1 text-[11px] font-semibold uppercase tracking-wide text-white backdrop-blur">
-          {project.category}
-        </span>
+    <article className={cn("flex flex-col overflow-hidden rounded-2xl border border-ink-200 bg-white", className)}>
+      <div className="bg-forest-900 px-5 pb-0 pt-5">
+        <div className="rounded-t-lg bg-forest-800 px-3 pt-2.5">
+          <div className="flex items-center gap-1.5" aria-hidden="true">
+            <span className="h-2.5 w-2.5 rounded-full bg-white/25" />
+            <span className="h-2.5 w-2.5 rounded-full bg-white/25" />
+            <span className="h-2.5 w-2.5 rounded-full bg-white/25" />
+          </div>
+          <div className="mt-2.5 flex h-20 items-center justify-center rounded-t-md bg-white/[0.06] px-4">
+            <p className="truncate font-display text-lg font-semibold text-white/90">{domain ?? project.category}</p>
+          </div>
+        </div>
       </div>
-      <div className="flex flex-1 flex-col justify-center p-6">
-        {project.year && <p className="text-xs font-semibold uppercase tracking-wide text-gold-700">{project.year}</p>}
-        <h3 className="mt-1 font-display text-lg font-semibold text-ink-900">{project.client}</h3>
-        <p className="mt-2 text-sm leading-relaxed text-ink-600">{project.summary}</p>
-        <span className="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-green-700">
-          Read the case study
-          <ArrowUpRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-        </span>
+      <div className="flex flex-1 flex-col p-6">
+        <p className="text-sm font-semibold text-gold-700">{project.category}</p>
+        <h3 className="mt-1 font-display text-xl font-semibold text-ink-900">{project.client}</h3>
+        <p className="mt-2 flex-1 text-[0.9375rem] leading-relaxed text-ink-600">{project.summary}</p>
+        <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2">
+          <Link
+            href={`/work/${project.slug}`}
+            className="inline-flex items-center gap-1 text-sm font-bold text-green-700 hover:text-green-800"
+          >
+            Read the case study <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            <span className="sr-only">: {project.client}</span>
+          </Link>
+          {project.liveUrl && (
+            <a
+              href={project.liveUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1 text-sm font-semibold text-ink-600 hover:text-ink-900"
+            >
+              Visit the site <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+              <span className="sr-only">(opens in a new tab)</span>
+            </a>
+          )}
+        </div>
       </div>
-    </Link>
+    </article>
   );
-}
-
-function hash(str: string) {
-  let h = 0;
-  for (let i = 0; i < str.length; i++) h = (h << 5) - h + str.charCodeAt(i);
-  return h;
 }

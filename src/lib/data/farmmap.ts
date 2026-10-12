@@ -1,4 +1,6 @@
-import { siteConfig } from "@/lib/site-config";
+import { whatsappLink } from "@/lib/whatsapp";
+
+export { whatsappLink };
 
 /**
  * FarmMap — Ntangi Technologies' GPS farm mapping service.
@@ -7,10 +9,6 @@ import { siteConfig } from "@/lib/site-config";
  */
 
 export const farmMapPath = "/farm-mapping";
-
-export function whatsappLink(message: string) {
-  return `${siteConfig.contact.whatsappHref}?text=${encodeURIComponent(message)}`;
-}
 
 export const farmMapWhatsApp = whatsappLink(
   "Hello Ntangi Technologies, I'd like to book GPS farm mapping. My farm is in: "

@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { Container } from "@/components/ui/container";
-import { SectionHeader } from "@/components/ui/section-header";
 import { CTASection } from "@/components/sections/cta-section";
 import { categories, services, serviceHref } from "@/lib/data/services";
 import { cn } from "@/lib/utils";
@@ -21,25 +20,26 @@ export const metadata: Metadata = {
 export default function ServicesPage() {
   return (
     <>
-      <section className="border-b border-ink-100 py-16 sm:py-24">
-        <Container>
-          <SectionHeader
-            eyebrow="Solutions"
-            title="Technology solutions grouped around business outcomes"
-            description="We don't sell a checklist of tech terms. Every solution below exists to fix a specific business problem — pick the one closest to yours, or talk to us if you're not sure."
-          />
+      <section className="bg-forest-950 text-white">
+        <Container className="py-14 sm:py-20">
+          <h1 className="max-w-3xl font-display text-4xl font-bold leading-[1.05] tracking-[-0.03em] text-balance sm:text-6xl">
+            Everything your business needs to work online
+          </h1>
+          <p className="mt-6 max-w-2xl text-lg leading-relaxed text-green-100/85 sm:text-xl">
+            Pick the problem closest to yours. Not sure? Tell us what&apos;s slowing you down and we&apos;ll
+            recommend the right fix, even if it&apos;s a smaller job than you expected.
+          </p>
         </Container>
       </section>
 
       {categories.map((cat, i) => {
         const catServices = services.filter((s) => s.category === cat.name);
         return (
-          <section key={cat.name} className={i % 2 === 1 ? "bg-ink-50" : ""}>
+          <section key={cat.name} className={i % 2 === 1 ? "bg-mist-50" : ""}>
             <Container className="py-14 sm:py-16">
               <div className="grid gap-8 lg:grid-cols-12 lg:gap-10">
                 <div className="lg:col-span-4">
-                  <span className="font-display text-sm text-ink-500">{String(i + 1).padStart(2, "0")}</span>
-                  <h2 className="mt-2 font-display text-2xl font-semibold text-ink-900">{cat.name}</h2>
+                  <h2 className="font-display text-2xl font-bold tracking-[-0.01em] text-forest-950">{cat.name}</h2>
                   <p className="mt-3 text-ink-600">{cat.description}</p>
                 </div>
                 <div
@@ -89,7 +89,6 @@ export default function ServicesPage() {
       <CTASection
         title="Not sure which solution fits your business?"
         description="Tell us the problem, not the product. We'll recommend the right solution — even if it means a smaller project than you expected."
-        secondaryLabel="Book a Consultation"
       />
     </>
   );

@@ -11,9 +11,9 @@ export function Logo({ tone = "light", className }: { tone?: "light" | "dark"; c
         width={36}
         height={36}
         priority
-        className="h-8 w-8 shrink-0 sm:h-9 sm:w-9"
+        className="h-10 w-10 shrink-0 sm:h-11 sm:w-11"
       />
-      <span className="font-display text-lg font-semibold tracking-tight sm:text-xl">
+      <span className="font-display text-xl font-bold tracking-tight">
         <span className={tone === "dark" ? "text-white" : "text-ink-900"}>Ntangi</span>{" "}
         <span className="text-gold-500">Tech</span>
       </span>

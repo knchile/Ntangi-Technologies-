@@ -4,7 +4,7 @@ import { Container } from "@/components/ui/container";
 import { ProjectForm } from "@/components/forms/project-form";
 import { processSteps } from "@/lib/data/process";
 
-const title = "Start a Project";
+const title = "Get a Free Quote";
 const description =
   "Tell Ntangi Technologies about the website, software, app or system you need built. We'll respond with next steps within one business day.";
 
@@ -26,8 +26,8 @@ export default function StartProjectPage() {
     <section className="py-16 sm:py-24">
       <Container className="grid gap-12 lg:grid-cols-12 lg:gap-10">
         <div className="lg:col-span-5">
-          <p className="mb-4 text-sm font-semibold uppercase tracking-[0.14em] text-green-700">Start a project</p>
-          <h1 className="font-display text-4xl font-semibold tracking-tight text-balance text-ink-900 sm:text-5xl">
+          <p className="mb-4 text-base font-semibold text-green-700">Get a free quote</p>
+          <h1 className="font-display text-4xl font-bold tracking-[-0.03em] text-balance text-forest-950 sm:text-5xl">
             Tell us what you&apos;re trying to build.
           </h1>
           <p className="mt-5 text-lg leading-relaxed text-ink-600">

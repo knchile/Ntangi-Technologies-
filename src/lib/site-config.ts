@@ -1,7 +1,7 @@
 export const siteConfig = {
   name: "Ntangi Technologies",
   shortName: "Ntangi",
-  tagline: "Technology that moves your business forward.",
+  tagline: "Websites, apps and systems that win you customers.",
   description:
     "Ntangi Technologies is a Zambian technology company that designs and builds websites, software, mobile apps and digital systems for businesses and institutions, and runs its own platforms for online learning, event ticketing and GPS farm mapping.",
   url: "https://www.ntangitech.com",
@@ -24,7 +24,7 @@ export const siteConfig = {
   },
 
   cta: {
-    primary: "Start a Project",
+    primary: "Get a free quote",
     secondary: "Explore Our Solutions",
   },
 } as const;

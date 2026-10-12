@@ -76,7 +76,7 @@ export default function FarmMappingPage() {
         <Container className="grid items-center gap-12 py-16 sm:py-20 lg:grid-cols-2 lg:gap-10 lg:py-24">
           <div>
             <Badge variant="gold">FarmMap · GPS farm mapping</Badge>
-            <h1 className="mt-5 font-display text-4xl font-semibold tracking-tight text-balance text-ink-900 sm:text-5xl lg:text-[3.25rem] lg:leading-[1.08]">
+            <h1 className="mt-5 font-display text-4xl font-bold tracking-[-0.03em] text-balance text-forest-950 sm:text-5xl lg:text-[3.25rem] lg:leading-[1.08]">
               Know exactly what land you own, or are about to buy.
             </h1>
             <p className="mt-6 max-w-xl text-lg leading-relaxed text-ink-600">
