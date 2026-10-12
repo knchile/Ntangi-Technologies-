@@ -26,6 +26,7 @@ export async function POST(request: Request) {
     await sendNotificationEmail({
       subject: `New website enquiry — ${reason}`,
       replyTo: email,
+      fields: { form: "Contact message", name, email, phone: phone || "", need: reason, description: message },
       text: [
         `Name: ${name}`,
         `Email: ${email}`,

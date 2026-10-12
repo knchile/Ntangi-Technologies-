@@ -18,6 +18,8 @@ export const projectTypes = [
   "Digital Transformation",
   "Media / Streaming Platform",
   "Learning Platform",
+  "GPS Farm Mapping",
+  "Event Ticketing",
   "Not sure yet",
 ] as const;
 

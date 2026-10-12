@@ -49,7 +49,8 @@ them by email, set these environment variables in your hosting provider
 
 | Variable            | Required | Description                                              |
 | -------------------- | -------- | ---------------------------------------------------------- |
-| `RESEND_API_KEY`     | Yes      | API key from [resend.com](https://resend.com).             |
+| `MAKE_LEADS_WEBHOOK_URL` | One of these | Make.com webhook: saves each lead to the "Ntangi Website Leads" Google Sheet and emails it. |
+| `RESEND_API_KEY`     | One of these | API key from [resend.com](https://resend.com).             |
 | `CONTACT_TO_EMAIL`   | No       | Where notifications are sent. Defaults to the sales email in `site-config.ts`. |
 | `CONTACT_FROM_EMAIL` | No       | Verified sender address. Defaults to a placeholder — set this once your sending domain is verified with Resend. |
 

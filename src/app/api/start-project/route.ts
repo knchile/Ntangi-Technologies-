@@ -25,6 +25,7 @@ export async function POST(request: Request) {
     await sendNotificationEmail({
       subject: `New project enquiry — ${company} (${need})`,
       replyTo: email,
+      fields: { form: "Quote request", name, company, email, phone, need, budget, timeline, description },
       text: [
         `Name: ${name}`,
         `Company: ${company}`,

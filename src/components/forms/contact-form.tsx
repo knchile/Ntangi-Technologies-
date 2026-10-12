@@ -3,7 +3,8 @@
 import { useState } from "react";
 import { useForm, type SubmitHandler } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { CheckCircle2, Loader2 } from "lucide-react";
+import { CheckCircle2, Loader2, MessageCircle } from "lucide-react";
+import { whatsappLink } from "@/lib/whatsapp";
 import { contactSchema, type ContactInput } from "@/lib/validation";
 import { Field, inputClass } from "@/components/ui/form-field";
 import { Button } from "@/components/ui/button";
@@ -46,8 +47,11 @@ export function ContactForm() {
         <CheckCircle2 className="h-8 w-8 text-green-700" />
         <h3 className="font-display text-lg font-semibold text-ink-900">Message sent</h3>
         <p className="text-sm text-ink-600">
-          Thanks for reaching out — we typically reply within one business day.
+          Thanks for reaching out. We reply within one business day, or chat to us now on WhatsApp.
         </p>
+        <Button href={whatsappLink()} target="_blank" rel="noopener noreferrer" size="sm">
+          <MessageCircle className="h-4 w-4" aria-hidden="true" /> Chat on WhatsApp
+        </Button>
         <Button variant="outline" size="sm" onClick={() => setStatus("idle")}>
           Send another message
         </Button>

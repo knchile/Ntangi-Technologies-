@@ -3,14 +3,16 @@
 import { useState } from "react";
 import { useForm, type SubmitHandler } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { CheckCircle2, Loader2 } from "lucide-react";
+import { CheckCircle2, Loader2, MessageCircle } from "lucide-react";
 import { projectSchema, projectTypes, budgetRanges, timelines, type ProjectInput } from "@/lib/validation";
 import { Field, inputClass } from "@/components/ui/form-field";
 import { Button } from "@/components/ui/button";
 import { siteConfig } from "@/lib/site-config";
+import { whatsappLink } from "@/lib/whatsapp";
 
 export function ProjectForm() {
   const [status, setStatus] = useState<"idle" | "success" | "error">("idle");
+  const [sent, setSent] = useState<ProjectInput | null>(null);
   const {
     register,
     handleSubmit,
@@ -31,6 +33,7 @@ export function ProjectForm() {
         body: JSON.stringify({ ...data, website }),
       });
       if (!res.ok) throw new Error("failed");
+      setSent(data);
       setStatus("success");
       reset();
     } catch {
@@ -44,12 +47,25 @@ export function ProjectForm() {
         <CheckCircle2 className="h-9 w-9 text-green-700" />
         <h3 className="font-display text-xl font-semibold text-ink-900">Thanks — we&apos;ve got it.</h3>
         <p className="text-sm leading-relaxed text-ink-600">
-          We review every project request personally. Expect to hear from us within one business day with
-          next steps — or a few clarifying questions if we need them.
+          We review every request personally and will reply within one business day. Want a faster answer?
+          Send the same details to us on WhatsApp.
         </p>
-        <Button variant="outline" size="sm" onClick={() => setStatus("idle")}>
-          Submit another project
-        </Button>
+        <div className="mt-2 flex flex-wrap gap-3">
+          {sent && (
+            <Button
+              href={whatsappLink(
+                `Hello Ntangi Technologies, I've just sent a quote request on your website.\nName: ${sent.name}\nCompany: ${sent.company}\nI need: ${sent.need}\nBudget: ${sent.budget}\nTimeline: ${sent.timeline}\n\n${sent.description}`
+              )}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <MessageCircle className="h-4 w-4" aria-hidden="true" /> Send on WhatsApp too
+            </Button>
+          )}
+          <Button variant="outline" onClick={() => setStatus("idle")}>
+            Send another request
+          </Button>
+        </div>
       </div>
     );
   }
@@ -141,7 +157,7 @@ export function ProjectForm() {
 
       <Button type="submit" size="lg" disabled={isSubmitting} className="w-full sm:w-auto">
         {isSubmitting && <Loader2 className="h-4 w-4 animate-spin" />}
-        Submit Project Request
+        Send my quote request
       </Button>
     </form>
   );
