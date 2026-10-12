@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import Script from "next/script";
 import { notFound, redirect } from "next/navigation";
@@ -62,8 +63,16 @@ export default async function ServiceDetailPage({
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceSchema) }}
       />
-      <section className="bg-forest-950 text-white">
-        <Container className="py-14 sm:py-20">
+      <section className="relative overflow-hidden bg-forest-950 text-white">
+        <Image
+          src="/brand/ntangi-icon-square.png"
+          alt=""
+          width={520}
+          height={520}
+          aria-hidden="true"
+          className="pointer-events-none absolute -right-20 top-1/2 hidden h-[30rem] w-[30rem] -translate-y-1/2 opacity-[0.1] lg:block"
+        />
+        <Container className="relative py-14 sm:py-20">
           <Link href="/services" className="text-sm font-semibold text-green-200 hover:text-white">
             Services / {service.category}
           </Link>

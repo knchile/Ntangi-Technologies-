@@ -79,9 +79,10 @@ export function NeedPicker() {
                 <span className="min-w-0 flex-1">
                   <span className="block font-display text-lg font-semibold text-ink-900">{n.title}</span>
                   <span className="mt-0.5 block text-sm leading-relaxed text-ink-600">{n.detail}</span>
+                  {n.hint && <span className="mt-1 block text-sm font-bold text-gold-700 sm:hidden">{n.hint}</span>}
                 </span>
                 <span className="flex shrink-0 flex-col items-end gap-1">
-                  {n.hint && <span className="text-sm font-bold text-gold-700">{n.hint}</span>}
+                  {n.hint && <span className="hidden text-sm font-bold text-gold-700 sm:block">{n.hint}</span>}
                   {n.external ? (
                     <ArrowUpRight className="h-5 w-5 text-ink-400 group-hover:text-green-700" aria-label="Opens in a new tab" />
                   ) : (

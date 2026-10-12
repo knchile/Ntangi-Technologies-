@@ -75,7 +75,7 @@ export default function FarmMappingPage() {
       <section className="relative overflow-hidden border-b border-ink-100">
         <Container className="grid items-center gap-12 py-16 sm:py-20 lg:grid-cols-2 lg:gap-10 lg:py-24">
           <div>
-            <Badge variant="gold">FarmMap · GPS farm mapping</Badge>
+            <Badge variant="gold">FarmMap by Ntangi Technologies</Badge>
             <h1 className="mt-5 font-display text-4xl font-bold tracking-[-0.03em] text-balance text-forest-950 sm:text-5xl lg:text-[3.25rem] lg:leading-[1.08]">
               Know exactly what land you own, or are about to buy.
             </h1>
@@ -115,7 +115,7 @@ export default function FarmMappingPage() {
           <div className="lg:col-span-4">
             <h2 className="font-display text-2xl font-semibold text-ink-900">Sound familiar?</h2>
             <p className="mt-3 text-ink-600">
-              Most farms in Zambia have never been properly measured. A GPS map settles it.
+              Many farms have never been properly measured. A GPS map settles it.
             </p>
           </div>
           <ul className="grid gap-4 sm:grid-cols-2 lg:col-span-8">

@@ -21,7 +21,7 @@ const positions = [
 export function EcosystemOrbit() {
   return (
     <div>
-      <div className="relative mx-auto aspect-square w-full max-w-[34rem]">
+      <div className="relative mx-auto aspect-square w-full max-w-[18rem] sm:max-w-[34rem]">
         <svg viewBox="0 0 600 600" className="absolute inset-0 h-full w-full" aria-hidden="true">
           <defs>
             <linearGradient id="ntangi-ring" x1="0" y1="0" x2="1" y2="1">

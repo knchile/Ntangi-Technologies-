@@ -19,7 +19,7 @@ const linkClass = "text-sm text-green-100/70 transition-colors hover:text-white"
 
 export function Footer() {
   return (
-    <footer className="bg-forest-950 text-green-100/70">
+    <footer className="border-t border-white/10 bg-forest-950 text-green-100/70">
       <Container className="py-16 sm:py-20">
         <div className="grid grid-cols-2 gap-10 lg:grid-cols-12">
           <div className="col-span-2 lg:col-span-4">
