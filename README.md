@@ -58,6 +58,29 @@ server-side (visible in your deployment logs) but no email is sent — the
 site will not appear broken to visitors, but you won't be notified. Set the
 key before launch.
 
+## Lead delivery
+
+"Start a Project" submissions (`src/lib/leads.ts`) are posted to a Make.com
+webhook, which writes a row to the Ntangi Website Leads Google Sheet and
+emails sales@ntangitech.com. If that call fails or `MAKE_LEADS_WEBHOOK_URL`
+isn't reachable, delivery falls back to the Resend notification email above,
+so a submission is never silently lost.
+
+The Make scenario's Google Sheets module and email template map these exact
+payload keys — do not rename them without updating the scenario:
+
+```
+form, name, company, phone, email, need, budget, timeline,
+description, subject, service, location, farmSize
+```
+
+`service`, `location` and `farmSize` are new fields added for FarmMap leads
+(Service dropdown, District/Location, Farm or licence size). They map to
+Google Sheet columns M, N and O ("Service", "Location", "Farm/Licence Size
+(ha)") — already added to the sheet. If the Make scenario's own modules
+haven't been updated to read these new fields, update its Google Sheets and
+email-template mappings in the Make.com UI to include them.
+
 ## Editing content
 
 Most copy lives in typed data files rather than scattered across JSX:

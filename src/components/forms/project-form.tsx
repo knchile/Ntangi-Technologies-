@@ -1,13 +1,15 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useForm, type SubmitHandler } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { CheckCircle2, Loader2 } from "lucide-react";
-import { projectSchema, projectTypes, budgetRanges, timelines, type ProjectInput } from "@/lib/validation";
+import { projectSchema, projectTypes, budgetRanges, timelines, farmmapServices, type ProjectInput } from "@/lib/validation";
 import { Field, inputClass } from "@/components/ui/form-field";
 import { Button } from "@/components/ui/button";
 import { siteConfig } from "@/lib/site-config";
+
+const FARMMAP_NEED = "FarmMap — GPS mapping, crop & mineral monitoring";
 
 export function ProjectForm() {
   const [status, setStatus] = useState<"idle" | "success" | "error">("idle");
@@ -15,10 +17,21 @@ export function ProjectForm() {
     register,
     handleSubmit,
     reset,
+    setValue,
     formState: { errors, isSubmitting },
   } = useForm<ProjectInput>({
     resolver: zodResolver(projectSchema),
   });
+
+  // Lets /farmmap's "Request a Quote" link (?need=farmmap) land here with the
+  // right project type pre-selected. Read client-side only, after mount, so
+  // this page can stay statically rendered rather than requiring a Suspense
+  // boundary around useSearchParams.
+  useEffect(() => {
+    if (new URLSearchParams(window.location.search).get("need") === "farmmap") {
+      setValue("need", FARMMAP_NEED);
+    }
+  }, [setValue]);
 
   const onSubmit: SubmitHandler<ProjectInput> = async (data, event) => {
     setStatus("idle");
@@ -102,11 +115,35 @@ export function ProjectForm() {
         />
       </Field>
 
+      <div className="rounded-lg border border-ink-200 bg-ink-50 p-4 sm:p-5">
+        <p className="mb-4 text-sm font-semibold text-ink-800">
+          Enquiring about FarmMap? Tell us a bit more — otherwise leave these blank.
+        </p>
+        <div className="grid gap-5 sm:grid-cols-3">
+          <Field label="Service" htmlFor="service" error={errors.service?.message}>
+            <select id="service" className={inputClass(!!errors.service)} defaultValue="" {...register("service")}>
+              <option value="">Not applicable</option>
+              {farmmapServices.map((s) => (
+                <option key={s} value={s}>
+                  {s}
+                </option>
+              ))}
+            </select>
+          </Field>
+          <Field label="District / Location" htmlFor="location" error={errors.location?.message}>
+            <input id="location" className={inputClass(!!errors.location)} placeholder="e.g. Mkushi" {...register("location")} />
+          </Field>
+          <Field label="Farm or licence size (ha)" htmlFor="farmSize" error={errors.farmSize?.message}>
+            <input id="farmSize" className={inputClass(!!errors.farmSize)} placeholder="e.g. 15 ha" {...register("farmSize")} />
+          </Field>
+        </div>
+      </div>
+
       <div className="grid gap-5 sm:grid-cols-2">
-        <Field label="Budget range" htmlFor="budget" required error={errors.budget?.message}>
+        <Field label="Project size" htmlFor="budget" required error={errors.budget?.message}>
           <select id="budget" className={inputClass(!!errors.budget)} defaultValue="" {...register("budget")}>
             <option value="" disabled>
-              Select a range
+              Select a size
             </option>
             {budgetRanges.map((b) => (
               <option key={b} value={b}>

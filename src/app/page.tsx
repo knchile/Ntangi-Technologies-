@@ -3,6 +3,7 @@ import { Hero } from "@/components/sections/home/hero";
 import { TrustStrip } from "@/components/sections/home/trust-strip";
 import { Problem } from "@/components/sections/home/problem";
 import { Solutions } from "@/components/sections/home/solutions";
+import { FarmmapTeaser } from "@/components/sections/home/farmmap-teaser";
 import { BuildShowcase } from "@/components/sections/home/build-showcase";
 import { FeaturedWork } from "@/components/sections/home/featured-work";
 import { Process } from "@/components/sections/home/process";
@@ -24,6 +25,7 @@ export default function Home() {
       <TrustStrip />
       <Problem />
       <Solutions />
+      <FarmmapTeaser />
       <BuildShowcase />
       <FeaturedWork />
       <Process />

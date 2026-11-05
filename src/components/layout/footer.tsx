@@ -8,6 +8,7 @@ import { siteConfig } from "@/lib/site-config";
 
 const companyLinks = [
   { label: "About Us", href: "/about" },
+  { label: "FarmMap", href: "/farmmap" },
   { label: "Our Work", href: "/work" },
   { label: "Industries", href: "/industries" },
   { label: "Start a Project", href: "/start-project" },
