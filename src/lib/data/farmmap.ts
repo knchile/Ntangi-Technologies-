@@ -97,7 +97,7 @@ export const farmMapOffers: FarmMapOffer[] = [
 export const titleAssist = {
   name: "Title Assist",
   description:
-    "Ready to move from a mapped farm to a title deed? We work with a licensed land surveyor partner who carries out the cadastral survey, and we help you through the steps.",
+    "Ready to move from a mapped farm to a title deed? Our team handles the whole process for you, from the survey to the paperwork, so you deal with one company from start to finish.",
   whatsappMessage: "Hello Ntangi Technologies, I'd like help getting a title deed for my farm. My farm is in: ",
 };
 
@@ -143,7 +143,7 @@ export const farmMapFaqs = [
   },
   {
     q: "Can you help with title deeds?",
-    a: "Yes, through Title Assist. A survey for registering land or issuing a title deed must be done by a licensed land surveyor, so we work with a surveyor partner and help you through the process.",
+    a: "Yes, through Title Assist. Our team takes you from a mapped farm to a title deed, handling the survey and the paperwork for you.",
   },
   {
     q: "What do I receive?",
