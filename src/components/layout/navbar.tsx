@@ -13,6 +13,7 @@ import { whatsappLink } from "@/lib/whatsapp";
 import { cn } from "@/lib/utils";
 
 const primaryLinks = [
+  { label: "FarmMap", href: "/farm-mapping" },
   { label: "Our work", href: "/work" },
   { label: "About", href: "/about" },
   { label: "Contact", href: "/contact" },

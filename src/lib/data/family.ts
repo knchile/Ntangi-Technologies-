@@ -46,10 +46,10 @@ export const family: FamilyMember[] = [
   {
     id: "farmmap",
     name: "FarmMap",
-    role: "GPS farm mapping",
-    description: "Field mapping of farm boundaries and true hectares for owners, buyers and cooperatives.",
+    role: "GPS mapping & remote sensing",
+    description: "GPS farm boundary mapping, satellite crop health monitoring and mineral remote sensing across Zambia.",
     href: "/farm-mapping",
     external: false,
-    linkLabel: "Prices from K2,000",
+    linkLabel: "See FarmMap",
   },
 ];

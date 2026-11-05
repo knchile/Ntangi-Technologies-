@@ -31,10 +31,10 @@ const needs: Need[] = [
     icon: Smartphone,
   },
   {
-    title: "My farm mapped",
-    detail: "True hectares and a GPS boundary map, for owners, buyers and cooperatives.",
+    title: "My farm or licence mapped",
+    detail: "GPS boundary maps, crop health from satellite, and mineral remote sensing.",
     href: "/farm-mapping",
-    hint: "From K2,000",
+    hint: "FarmMap",
     icon: MapIcon,
   },
   {
