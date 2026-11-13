@@ -293,7 +293,7 @@ export const services: Service[] = [
     category: "Remote Sensing & Environment",
     name: "Environmental Mapping & Compliance",
     headline: "Environmental baselines and maps for projects that must answer to ZEMA",
-    dek: "Mining, agriculture and construction projects need to know their site before they build. We map the environmental baseline of your site: land cover, water, wetlands and sensitive areas, ready for your environmental assessment.",
+    dek: "Mining, agriculture and construction projects need to know their site before they build. We map your site's environmental baseline and prepare the paperwork for your ZEMA environmental assessment.",
     problems: [
       "Your mining or farm project needs an environmental assessment and you don't know where to start",
       "Your consultant needs maps of the site, its water and its vegetation",
@@ -303,7 +303,7 @@ export const services: Service[] = [
       { title: "Environmental baseline maps", description: "Land cover, vegetation, rivers, wetlands and slopes across your site." },
       { title: "Site sensitivity mapping", description: "Water bodies, wetlands and buffer zones to avoid, mapped before work starts." },
       { title: "Land and water use planning", description: "Practical layouts for farms and project sites that protect water and soil." },
-      { title: "Environmental Project Briefs (coming soon)", description: "We are completing our registration with ZEMA to prepare project briefs directly. Ask us to add you to the list." },
+      { title: "Environmental Project Briefs", description: "Our ZEMA registration is being finalised. Book now and we start your project brief as soon as it is confirmed." },
     ],
     goodFor: ["Small-scale mining", "Large farms", "Developers", "Cooperatives"],
     relatedSlugs: ["remote-sensing", "title-assist"],

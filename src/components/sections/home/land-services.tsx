@@ -34,10 +34,10 @@ const services = [
     icon: Satellite,
   },
   {
-    name: "Environmental mapping",
-    tag: "For ZEMA assessments",
+    name: "Environmental services",
+    tag: "ZEMA project briefs & baselines",
     price: "Quoted",
-    detail: "Baseline maps of land cover, rivers, wetlands and sensitive areas before you clear, dig or build.",
+    detail: "Baseline maps and project briefs for mining, farm and building projects. ZEMA registration being finalised: book now.",
     href: "/services/environmental-services",
     whatsapp: whatsappLink("Hello Ntangi Technologies, I need environmental maps for a project. Project type and location: "),
     icon: Leaf,

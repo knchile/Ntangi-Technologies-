@@ -84,8 +84,8 @@ const groups: Group[] = [
         icon: Satellite,
       },
       {
-        title: "Environmental maps for my project",
-        detail: "Baseline maps of land, water and wetlands, ready for your ZEMA assessment.",
+        title: "ZEMA approval for my project",
+        detail: "Environmental baseline maps and project briefs for mining, farm and building projects.",
         href: "/services/environmental-services",
         icon: Leaf,
       },
