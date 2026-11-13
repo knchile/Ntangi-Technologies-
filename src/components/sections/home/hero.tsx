@@ -28,7 +28,7 @@ export function Hero() {
             className="inline-flex items-center gap-2.5 rounded-full border border-gold-300/40 bg-gold-300/10 py-1.5 pl-1.5 pr-4 text-sm font-semibold text-gold-100 transition-colors hover:border-gold-300 hover:bg-gold-300/15"
           >
             <span className="rounded-full bg-gold-300 px-2.5 py-0.5 text-xs font-bold text-forest-950">New</span>
-            GPS farm mapping from K2,000 per farm
+            Farm mapping, satellite monitoring and land services
           </Link>
 
           <h1 className="mt-7 font-display text-[2.6rem] font-bold leading-[1.02] tracking-[-0.03em] text-balance sm:text-6xl lg:text-[4.25rem]">

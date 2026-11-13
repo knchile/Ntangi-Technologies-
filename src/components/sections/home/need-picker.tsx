@@ -34,7 +34,7 @@ const needs: Need[] = [
     title: "My farm mapped",
     detail: "True hectares and a GPS boundary map, for owners, buyers and cooperatives.",
     href: "/farm-mapping",
-    hint: "From K2,000",
+    hint: "From K3,500",
     icon: MapIcon,
   },
   {

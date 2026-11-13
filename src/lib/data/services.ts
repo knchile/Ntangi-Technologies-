@@ -5,7 +5,8 @@ export type ServiceCategory =
   | "Media Technology"
   | "Learning Technology"
   | "Technology Consulting"
-  | "Land & Farm Mapping";
+  | "Land & Farm Mapping"
+  | "Remote Sensing & Environment";
 
 export type Service = {
   slug: string;
@@ -48,8 +49,12 @@ export const categories: { name: ServiceCategory; description: string; featuredO
   },
   {
     name: "Land & Farm Mapping",
-    description: "GPS mapping of farm boundaries and true hectares for owners, buyers and cooperatives.",
+    description: "GPS mapping of farm boundaries, beacons and Farm Maps for owners, buyers and cooperatives, and help taking your farm to a title deed.",
     featuredOnHome: true,
+  },
+  {
+    name: "Remote Sensing & Environment",
+    description: "Satellite and GIS mapping for farms, mining licence areas and project sites: crop health, ground conditions and environmental baselines.",
   },
 ];
 
@@ -224,21 +229,84 @@ export const services: Service[] = [
     slug: "farm-mapping",
     category: "Land & Farm Mapping",
     name: "FarmMap GPS Farm Mapping",
-    headline: "GPS farm mapping: know exactly what land you own",
-    dek: "We walk your farm boundary with a GNSS receiver and give you the true size in hectares, a printed boundary map and a Google Earth file. From K2,000 per farm for groups.",
+    headline: "GPS farm mapping: know exactly where your farm ends",
+    dek: "We locate your boundary from the approved layout plan, walk it with a GNSS receiver, place beacons with you and hand you a professional Farm Map. Farm maps from K3,500.",
     problems: [
       "Your farm has never been properly measured",
+      "Your beacons have washed away and the boundary is in dispute",
       "You're buying a farm and want to check it before you pay",
-      "A lender or outgrower scheme wants verified hectares",
     ],
     deliverables: [
-      { title: "Farm Map", description: "Boundary, true hectares, printed A3 map and KML file." },
+      { title: "Farm Map", description: "Boundary, beacons, true hectares, an A3 Farm Map and phone map files." },
       { title: "Farm Purchase Report", description: "Location check, measured boundary and access route for buyers." },
-      { title: "Cooperative mapping", description: "Group rates, member maps and a block map." },
+      { title: "Cooperative mapping", description: "Group discounts, member maps and a register of farms." },
     ],
     goodFor: ["Farm owners", "Farm buyers", "Cooperatives", "Outgrower schemes"],
-    relatedSlugs: [],
+    relatedSlugs: ["title-assist", "remote-sensing"],
     href: "/farm-mapping",
+  },
+  {
+    slug: "title-assist",
+    category: "Land & Farm Mapping",
+    name: "Title Assist",
+    headline: "From Farm Map to title deed, without the trips to Lusaka",
+    dek: "Mapped your farm? Title Assist handles the process to your certificate of title: the council recommendation, the application to the Commissioner of Lands, the registered survey and the paperwork that follows.",
+    problems: [
+      "You have farmed the land for years but have no title deed",
+      "You don't know where to start, or which office comes next",
+      "A bank or buyer wants a title deed before they deal with you",
+      "Your cooperative's members all need titles and nobody is coordinating it",
+    ],
+    deliverables: [
+      { title: "Document preparation", description: "Your application pack prepared and checked before it goes in." },
+      { title: "Council recommendation", description: "We take your application through the local council." },
+      { title: "Lands application and follow-up", description: "Submission to the Commissioner of Lands and follow-up until your offer arrives." },
+      { title: "Registered survey", description: "The survey and survey diagrams the Ministry requires, built on your Farm Map." },
+      { title: "Lease and title collection", description: "We guide you through signing the lease and collecting your certificate of title." },
+    ],
+    goodFor: ["Mapped farm owners", "Cooperatives", "Farm buyers", "Families settling land"],
+    relatedSlugs: ["farm-mapping", "environmental-services"],
+  },
+  {
+    slug: "remote-sensing",
+    category: "Remote Sensing & Environment",
+    name: "Remote Sensing & GIS Mapping",
+    headline: "See your land from space before you spend on the ground",
+    dek: "We use satellite imagery and GIS to map crop health on farms and ground conditions on mining and exploration licence areas, delivered as clear maps, reports and GIS files.",
+    problems: [
+      "Part of your crop is failing and you can't tell where or why until it's too late",
+      "You hold a mining or exploration licence but have never seen a proper map of the ground",
+      "You need to plan roads, camps or pits without driving every kilometre first",
+      "A lender, partner or regulator wants maps of your land or licence area",
+    ],
+    deliverables: [
+      { title: "Crop health monitoring", description: "Satellite health maps of each field through the growing season, showing where crops are struggling." },
+      { title: "Licence area mapping", description: "Geology indicators, access roads, water and land cover across your whole mining or exploration licence." },
+      { title: "Land cover and change maps", description: "How your land has changed over the years: clearing, settlement, water and vegetation." },
+      { title: "GIS files and reports", description: "Maps you can print, plus files your geologist, agronomist or consultant can open." },
+    ],
+    goodFor: ["Commercial farmers", "Mining licence holders", "Exploration companies", "Agribusiness & lenders"],
+    relatedSlugs: ["environmental-services", "farm-mapping"],
+  },
+  {
+    slug: "environmental-services",
+    category: "Remote Sensing & Environment",
+    name: "Environmental Mapping & Compliance",
+    headline: "Environmental baselines and maps for projects that must answer to ZEMA",
+    dek: "Mining, agriculture and construction projects need to know their site before they build. We map the environmental baseline of your site: land cover, water, wetlands and sensitive areas, ready for your environmental assessment.",
+    problems: [
+      "Your mining or farm project needs an environmental assessment and you don't know where to start",
+      "Your consultant needs maps of the site, its water and its vegetation",
+      "You want to know the sensitive areas on your land before you clear or dig",
+    ],
+    deliverables: [
+      { title: "Environmental baseline maps", description: "Land cover, vegetation, rivers, wetlands and slopes across your site." },
+      { title: "Site sensitivity mapping", description: "Water bodies, wetlands and buffer zones to avoid, mapped before work starts." },
+      { title: "Land and water use planning", description: "Practical layouts for farms and project sites that protect water and soil." },
+      { title: "Environmental Project Briefs (coming soon)", description: "We are completing our registration with ZEMA to prepare project briefs directly. Ask us to add you to the list." },
+    ],
+    goodFor: ["Small-scale mining", "Large farms", "Developers", "Cooperatives"],
+    relatedSlugs: ["remote-sensing", "title-assist"],
   },
 ];
 

@@ -4,15 +4,26 @@ export { whatsappLink };
 
 /**
  * FarmMap — Ntangi Technologies' GPS farm mapping service.
- * Prices are in Zambian Kwacha. Update them here and every page that shows
- * FarmMap pricing (home feature, /farm-mapping) picks up the change.
+ * Only the "from" price is public; every job is quoted on WhatsApp.
+ * Update the anchor here and every page that shows FarmMap pricing
+ * (home hero, home feature, /farm-mapping) picks up the change.
  */
 
 export const farmMapPath = "/farm-mapping";
 
+/** The one public price. Full quotes are sent on WhatsApp. */
+export const farmMapFromPrice = "K3,500";
+
 export const farmMapWhatsApp = whatsappLink(
-  "Hello Ntangi Technologies, I'd like to book GPS farm mapping. My farm is in: "
+  "Hello Ntangi Technologies, I'd like a quote for GPS farm mapping. My farm is in: "
 );
+
+/** Proof from the Jubilee MPCS cooperative job, Mkushi, Oct–Nov 2026. */
+export const farmMapProof = [
+  { value: "59", label: "farms mapped for one cooperative" },
+  { value: "2,200 ha", label: "of farmland walked and beaconed" },
+  { value: "1,060 ha", label: "family block beaconed in a single day" },
+];
 
 export type FarmMapOffer = {
   id: string;
@@ -29,23 +40,24 @@ export const farmMapOffers: FarmMapOffer[] = [
   {
     id: "farm-map",
     name: "Farm Map",
-    priceLabel: "From K3,000",
+    priceLabel: `From ${farmMapFromPrice}`,
     priceNote: "per farm",
-    forWho: "Farm owners who want to know exactly what they own.",
+    forWho: "Farm owners who want to know exactly where their farm ends.",
     points: [
-      "Full boundary walked with a GNSS receiver",
+      "Boundary located from the approved layout plan and walked with a GNSS receiver",
+      "New beacons placed with you where old ones are missing",
+      "Professional A3 Farm Map with beacon coordinates",
+      "Farm Map report, plus GPS, Google Earth and phone map files",
       "True farm area in hectares",
-      "Printed A3 colour map",
-      "PDF and Google Earth (KML) file for your phone",
-      "Coordinates of every boundary point",
     ],
     whatsappMessage: "Hello Ntangi Technologies, I'd like a GPS map of my farm. Farm location and approximate size: ",
+    highlight: true,
   },
   {
     id: "purchase-report",
     name: "Farm Purchase Report",
-    priceLabel: "From K3,500",
-    priceNote: "per farm",
+    priceLabel: "Quoted",
+    priceNote: "on WhatsApp",
     forWho: "Anyone buying a farm who wants to check it before paying.",
     points: [
       "Confirms the farm's location on the ground",
@@ -55,75 +67,84 @@ export const farmMapOffers: FarmMapOffer[] = [
       "Written report you can share",
     ],
     whatsappMessage: "Hello Ntangi Technologies, I'm buying a farm and would like a Farm Purchase Report. The farm is in: ",
-    highlight: true,
   },
   {
     id: "cooperative",
     name: "Cooperative & Group Mapping",
-    priceLabel: "K2,000",
-    priceNote: "per farm, 10 or more farms",
+    priceLabel: "Group discounts",
+    priceNote: "for 5 or more farms",
     forWho: "Cooperatives, farmer groups and outgrower schemes.",
     points: [
-      "Individual map for every member",
-      "Group rate when farms are booked together",
-      "Optional block map of all member farms",
-      "A register of farms and hectares",
-      "One booking and one payment for the group",
+      "Individual Farm Map for every member",
+      "Discount when 5 or more farms in one area book together",
+      "Progress map of the whole block as we work",
+      "A register of farms, owners and hectares",
+      "One field trip and one booking for the group",
     ],
     whatsappMessage: "Hello Ntangi Technologies, I'd like group farm mapping for our cooperative. Number of farms and location: ",
   },
 ];
 
-export const farmMapPriceTable = [
-  { size: "Up to 50 ha", single: "K3,000" },
-  { size: "51 – 100 ha", single: "K4,500" },
-  { size: "101 – 150 ha", single: "K6,000" },
-  { size: "151 – 240 ha", single: "K7,500" },
-];
-
 export const farmMapExtras = [
-  { name: "Cooperative block map", price: "K4,000", note: "All member farms on one large map, with a digital copy." },
-  { name: "Farms over 240 ha", price: "Quoted", note: "Priced on request after we see the plan or location." },
+  {
+    name: "Title Assist",
+    price: "Quoted",
+    note: "Mapped your farm? We handle the process from council recommendation to your title deed.",
+  },
+  {
+    name: "Crop health monitoring",
+    price: "Quoted",
+    note: "Satellite health maps of your fields through the growing season. No visits needed.",
+  },
+  {
+    name: "Large farms and blocks",
+    price: "Quoted",
+    note: "Farms over 100 ha and family blocks are priced after we see the plan or location.",
+  },
 ];
 
 export const farmMapSteps = [
   {
-    title: "Book on WhatsApp",
-    description: "Tell us where the farm is and roughly how big it is. We confirm the price and a date.",
+    title: "Ask for a quote on WhatsApp",
+    description: "Tell us where the farm is and roughly how big it is. We send your price the same day.",
   },
   {
     title: "Pay a 50% deposit",
-    description: "The deposit covers travel and field work. Groups pay one deposit together.",
+    description: "The deposit confirms your field date. The client covers transport to the site.",
   },
   {
     title: "We map the farm",
-    description: "Our team walks the boundary with a GNSS receiver while you or your guide shows the beacons.",
+    description: "Our team locates and walks the boundary with a GNSS receiver and places beacons with you.",
   },
   {
-    title: "Receive your map",
-    description: "Your printed map, PDF and Google Earth file are delivered within 14 days of field work.",
+    title: "Receive your Farm Map",
+    description: "Your Farm Map, report and digital files are handed over when the balance is paid.",
   },
 ];
 
 export const farmMapFaqs = [
   {
-    q: "Is this a survey for a title deed?",
-    a: "No. FarmMap is GPS mapping for planning, loans, farm purchases and cooperative records. A survey for registering land or issuing a title deed must be done by a registered land surveyor.",
+    q: "How much does it cost?",
+    a: `Farm maps start from ${farmMapFromPrice}. The final price depends on the size and location of the farm, so send us the details on WhatsApp and we'll quote you the same day. Groups of 5 or more farms in one area get a discount.`,
   },
   {
-    q: "How accurate is the measurement?",
-    a: "We record the boundary on the ground with a GNSS receiver and cross-check it, so the area and shape reflect the boundary shown to us on the day. If beacons are missing, we note it on the map.",
+    q: "Can you help me get a title deed?",
+    a: "Yes. A Farm Map is the first step. Our Title Assist service then handles the process to your title deed: the council recommendation, the application to the Commissioner of Lands, the registered survey and the paperwork that follows.",
+  },
+  {
+    q: "What if my beacons are missing?",
+    a: "Many are. We locate your boundary from the approved layout plan, walk it with you, and place new beacons where old ones have washed away.",
   },
   {
     q: "Do I need to be at the farm?",
-    a: "You, or someone who knows the boundary and beacons, must be present on the mapping day to show us the boundary.",
+    a: "You, or someone who knows the boundary, should be present on the mapping day to confirm the boundary with us.",
   },
   {
     q: "Where do you work?",
-    a: "We are based in Lusaka and travel to farms across Zambia. We confirm the full price, including any travel, before you book.",
+    a: "We are based in Lusaka and travel to farms across Zambia. We have mapped in Mkushi and are planning trips north to Mpika and Kasama. Groups in one area get us there faster.",
   },
   {
-    q: "When is the best time to book?",
-    a: "The dry season, roughly May to early November. Once the rains start, rivers fill and some farm roads become hard to reach.",
+    q: "Can you map during the rains?",
+    a: "Fieldwork is best from April to early November, when farm roads are open. Book now with a deposit to hold a dry-season slot. Satellite crop monitoring and Title Assist paperwork run all year.",
   },
 ];

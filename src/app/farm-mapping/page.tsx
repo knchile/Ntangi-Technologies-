@@ -10,9 +10,10 @@ import { FarmMapIllustration } from "@/components/sections/farmmap/farm-map-illu
 import {
   farmMapExtras,
   farmMapFaqs,
+  farmMapFromPrice,
   farmMapOffers,
   farmMapPath,
-  farmMapPriceTable,
+  farmMapProof,
   farmMapSteps,
   farmMapWhatsApp,
   whatsappLink,
@@ -22,7 +23,7 @@ import { cn } from "@/lib/utils";
 
 const title = "FarmMap — GPS Farm Mapping in Zambia";
 const description =
-  "GPS farm mapping from Ntangi Technologies: the true size of your farm in hectares, a printed boundary map and a Google Earth file. Farm Purchase Reports for buyers and group rates for cooperatives. From K2,000 per farm.";
+  `GPS farm mapping from Ntangi Technologies: your boundary located, walked and beaconed, a professional Farm Map and phone map files. Farm Purchase Reports, cooperative mapping and Title Assist. Farm maps from ${farmMapFromPrice}.`;
 
 export const metadata: Metadata = {
   title,
@@ -36,6 +37,8 @@ export const metadata: Metadata = {
     "measure farm hectares",
     "farm purchase check Zambia",
     "cooperative farm mapping",
+    "farm beacons Zambia",
+    "title deed help Zambia",
   ],
 };
 
@@ -43,7 +46,7 @@ const signs = [
   "Your papers say one size, but the farm has never been measured",
   "You're about to buy a farm and the boundary is being shown from memory",
   "A bank, lender or outgrower scheme wants your verified hectares",
-  "You're not sure where your boundary meets your neighbour's",
+  "Your beacons have washed away and a neighbour is farming your land",
 ];
 
 export default function FarmMappingPage() {
@@ -60,7 +63,7 @@ export default function FarmMappingPage() {
       name: o.name,
       description: o.forWho,
       priceCurrency: "ZMW",
-      price: o.priceLabel.replace(/[^0-9]/g, ""),
+      ...(o.priceLabel.match(/[0-9]/) ? { price: o.priceLabel.replace(/[^0-9]/g, "") } : {}),
     })),
   };
 
@@ -80,33 +83,50 @@ export default function FarmMappingPage() {
               Know exactly what land you own, or are about to buy.
             </h1>
             <p className="mt-6 max-w-xl text-lg leading-relaxed text-ink-600">
-              We walk your farm boundary with a GNSS receiver and give you the true size in hectares, a
-              printed boundary map and a map you can open on your phone. For farm owners, farm buyers and
-              cooperatives across Zambia.
+              We find your boundary from the approved layout plan, walk it with a GNSS receiver, place beacons
+              with you and hand you a professional Farm Map, plus files you can open on your phone. For farm
+              owners, farm buyers and cooperatives across Zambia.
             </p>
             <div className="mt-6 flex flex-wrap gap-2">
               <span className="rounded-full bg-green-50 px-3.5 py-1.5 text-sm font-semibold text-green-800">
-                From K3,000 per farm
+                Farm maps from {farmMapFromPrice}
               </span>
               <span className="rounded-full bg-gold-50 px-3.5 py-1.5 text-sm font-semibold text-gold-800">
-                K2,000 per farm for groups of 10+
+                Group discounts for 5+ farms
               </span>
             </div>
             <div className="mt-9 flex flex-col gap-3 sm:flex-row">
               <Button href={farmMapWhatsApp} target="_blank" rel="noopener noreferrer" size="lg">
-                <MessageCircle className="h-4 w-4" /> Book on WhatsApp
+                <MessageCircle className="h-4 w-4" /> Get a quote on WhatsApp
               </Button>
-              <Button href="#prices" variant="outline" size="lg">
-                See prices
+              <Button href="#services" variant="outline" size="lg">
+                See what you get
               </Button>
             </div>
             <p className="mt-4 text-sm text-ink-500">
-              Or call {siteConfig.contact.phoneDisplay} · Book before the rains, while farm roads are open.
+              Or call {siteConfig.contact.phoneDisplay} · Book now with a deposit to hold a dry-season slot.
             </p>
           </div>
           <div className="rounded-2xl bg-green-50 p-4 sm:p-6">
             <FarmMapIllustration />
           </div>
+        </Container>
+      </section>
+
+      <section aria-label="FarmMap in numbers" className="border-b border-ink-100 bg-forest-950 text-white">
+        <Container className="py-10 sm:py-12">
+          <p className="text-sm font-semibold text-gold-300">Jubilee Multi-Purpose Co-operative Society, Mkushi · Oct–Nov 2026</p>
+          <dl className="mt-6 grid gap-6 sm:grid-cols-3">
+            {farmMapProof.map((p) => (
+              <div key={p.label}>
+                <dt className="sr-only">{p.label}</dt>
+                <dd>
+                  <span className="block font-display text-4xl font-bold tracking-[-0.02em] sm:text-5xl">{p.value}</span>
+                  <span className="mt-1 block text-sm text-green-100/85">{p.label}</span>
+                </dd>
+              </div>
+            ))}
+          </dl>
         </Container>
       </section>
 
@@ -128,12 +148,12 @@ export default function FarmMappingPage() {
         </Container>
       </section>
 
-      <section id="prices" className="scroll-mt-24 border-b border-ink-100 py-16 sm:py-24">
+      <section id="services" className="scroll-mt-24 border-b border-ink-100 py-16 sm:py-24">
         <Container>
           <SectionHeader
-            eyebrow="Services & prices"
+            eyebrow="Services"
             title="Three ways to get your farm mapped"
-            description="All prices are in Kwacha and include field work, map production and printing."
+            description="Every job is quoted on WhatsApp, usually the same day. Transport to the site is covered by the client."
           />
           <div className="mt-12 grid gap-6 lg:grid-cols-3">
             {farmMapOffers.map((o) => (
@@ -165,53 +185,28 @@ export default function FarmMappingPage() {
                   variant={o.highlight ? "primary" : "outline"}
                   className="mt-7 w-full"
                 >
-                  Book {o.name} <ArrowRight className="h-4 w-4" />
+                  Get a quote <ArrowRight className="h-4 w-4" />
                 </Button>
               </div>
             ))}
           </div>
 
-          <div className="mt-14 grid gap-10 lg:grid-cols-2">
-            <div>
-              <h3 className="font-display text-lg font-semibold text-ink-900">Single-farm prices by size</h3>
-              <div className="mt-4 overflow-x-auto rounded-lg border border-ink-200">
-                <table className="w-full text-left text-sm">
-                  <thead className="bg-ink-50 text-ink-700">
-                    <tr>
-                      <th scope="col" className="px-4 py-3 font-semibold">Farm size</th>
-                      <th scope="col" className="px-4 py-3 text-right font-semibold">Farm Map</th>
-                    </tr>
-                  </thead>
-                  <tbody className="divide-y divide-ink-100">
-                    {farmMapPriceTable.map((r) => (
-                      <tr key={r.size}>
-                        <td className="px-4 py-3 text-ink-700">{r.size}</td>
-                        <td className="font-feature-tabular px-4 py-3 text-right font-semibold text-ink-900">{r.single}</td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
-              <p className="mt-3 text-sm text-ink-500">
-                The final price is set by the area we measure. Group bookings of 10 or more farms pay K2,000 per
-                farm on cooperative plans.
-              </p>
-            </div>
-            <div>
-              <h3 className="font-display text-lg font-semibold text-ink-900">Extras</h3>
-              <ul className="mt-4 divide-y divide-ink-100 rounded-lg border border-ink-200">
-                {farmMapExtras.map((e) => (
-                  <li key={e.name} className="flex items-start justify-between gap-6 px-4 py-4">
-                    <div>
-                      <p className="text-sm font-semibold text-ink-900">{e.name}</p>
-                      <p className="mt-1 text-sm text-ink-600">{e.note}</p>
-                    </div>
-                    <span className="shrink-0 text-sm font-semibold text-ink-900">{e.price}</span>
-                  </li>
-                ))}
-              </ul>
-              <p className="mt-3 text-sm text-ink-500">A 50% deposit confirms your booking; the balance is due on delivery.</p>
-            </div>
+          <div className="mt-14">
+            <h3 className="font-display text-lg font-semibold text-ink-900">After your Farm Map</h3>
+            <ul className="mt-4 grid gap-4 md:grid-cols-3">
+              {farmMapExtras.map((e) => (
+                <li key={e.name} className="rounded-lg border border-ink-200 p-5">
+                  <div className="flex items-start justify-between gap-4">
+                    <p className="text-sm font-semibold text-ink-900">{e.name}</p>
+                    <span className="shrink-0 text-sm font-semibold text-ink-500">{e.price}</span>
+                  </div>
+                  <p className="mt-2 text-sm leading-relaxed text-ink-600">{e.note}</p>
+                </li>
+              ))}
+            </ul>
+            <p className="mt-4 text-sm text-ink-500">
+              A 50% deposit confirms your booking; the balance is due before your Farm Map is handed over.
+            </p>
           </div>
         </Container>
       </section>
@@ -251,10 +246,10 @@ export default function FarmMappingPage() {
       </section>
 
       <CTASection
-        eyebrow="Book before the rains"
-        title="Get your farm mapped this season"
-        description="Send us the farm's location on WhatsApp and we'll confirm your price and a field date."
-        primaryLabel="Book on WhatsApp"
+        eyebrow="Book your dry-season slot"
+        title="Get your farm on our field calendar"
+        description="Send us the farm's location and size on WhatsApp. We'll quote you the same day and hold your date with a 50% deposit."
+        primaryLabel="Get a quote on WhatsApp"
         primaryHref={farmMapWhatsApp}
         secondaryLabel={`Call ${siteConfig.contact.phoneDisplay}`}
         secondaryHref={`tel:${siteConfig.contact.phoneE164}`}

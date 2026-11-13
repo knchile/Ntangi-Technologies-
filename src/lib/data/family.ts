@@ -47,9 +47,9 @@ export const family: FamilyMember[] = [
     id: "farmmap",
     name: "FarmMap",
     role: "GPS farm mapping",
-    description: "Field mapping of farm boundaries and true hectares for owners, buyers and cooperatives.",
+    description: "Farm boundaries located, walked and beaconed, with a professional Farm Map. Plus satellite crop monitoring and Title Assist.",
     href: "/farm-mapping",
     external: false,
-    linkLabel: "Prices from K2,000",
+    linkLabel: "Farm maps from K3,500",
   },
 ];
