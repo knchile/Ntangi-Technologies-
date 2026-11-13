@@ -1,10 +1,10 @@
 import Link from "next/link";
-import { MessageCircle } from "lucide-react";
+import { ArrowDown, MessageCircle } from "lucide-react";
 import { Container } from "@/components/ui/container";
 import { Button } from "@/components/ui/button";
 import { EcosystemOrbit } from "./ecosystem-orbit";
 import { projects } from "@/lib/data/projects";
-import { farmMapPath } from "@/lib/data/farmmap";
+import { farmMapFromPrice } from "@/lib/data/farmmap";
 import { whatsappLink } from "@/lib/whatsapp";
 
 export function Hero() {
@@ -24,19 +24,19 @@ export function Hero() {
       <Container className="relative grid items-center gap-12 py-14 sm:py-20 lg:grid-cols-[1.05fr_1fr] lg:gap-10 lg:py-24">
         <div>
           <Link
-            href={farmMapPath}
+            href="#land"
             className="inline-flex items-center gap-2.5 rounded-full border border-gold-300/40 bg-gold-300/10 py-1.5 pl-1.5 pr-4 text-sm font-semibold text-gold-100 transition-colors hover:border-gold-300 hover:bg-gold-300/15"
           >
             <span className="rounded-full bg-gold-300 px-2.5 py-0.5 text-xs font-bold text-forest-950">New</span>
-            Farm mapping, satellite monitoring and land services
+            Farm maps from {farmMapFromPrice}, title deeds and satellite monitoring
           </Link>
 
           <h1 className="mt-7 font-display text-[2.6rem] font-bold leading-[1.02] tracking-[-0.03em] text-balance sm:text-6xl lg:text-[4.25rem]">
-            Websites, apps and systems that win you customers.
+            Grow your business. Secure your land.
           </h1>
           <p className="mt-6 max-w-xl text-lg leading-relaxed text-green-100/90 sm:text-xl">
-            Ntangi Technologies is the Zambian company behind the technology businesses run on. We build
-            yours, and we run our own platforms for learning, event ticketing and farm mapping.
+            We build websites, apps and business systems that win you customers. Our field team maps
+            farms, monitors crops by satellite and helps owners get their title deeds.
           </p>
 
           <div className="mt-9 flex flex-col gap-3 sm:flex-row">
@@ -46,6 +46,20 @@ export function Hero() {
             <Button href={whatsappLink()} target="_blank" rel="noopener noreferrer" variant="outline-light" size="lg">
               <MessageCircle className="h-5 w-5" aria-hidden="true" /> WhatsApp us
             </Button>
+          </div>
+          <div className="mt-6 grid grid-cols-2 gap-3 sm:max-w-md">
+            <a
+              href="#need-business"
+              className="rounded-xl border border-white/15 bg-white/5 px-4 py-3 text-sm font-semibold text-white transition-colors hover:border-gold-300 hover:bg-white/10"
+            >
+              For your business <ArrowDown className="ml-1 inline h-4 w-4" aria-hidden="true" />
+            </a>
+            <a
+              href="#land"
+              className="rounded-xl border border-white/15 bg-white/5 px-4 py-3 text-sm font-semibold text-white transition-colors hover:border-gold-300 hover:bg-white/10"
+            >
+              For your farm or land <ArrowDown className="ml-1 inline h-4 w-4" aria-hidden="true" />
+            </a>
           </div>
           <p className="mt-4 text-sm text-green-100/70">We reply within one business day, usually much sooner.</p>
 
