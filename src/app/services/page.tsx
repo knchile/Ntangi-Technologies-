@@ -8,7 +8,7 @@ import { cn } from "@/lib/utils";
 
 const title = "Solutions & Services";
 const description =
-  "Websites, software, mobile apps, business systems, digital transformation, media technology, learning platforms, technology consulting, GPS farm mapping, Title Assist, remote sensing and environmental mapping — from Ntangi Technologies.";
+  "Websites, software, mobile apps, business systems, digital transformation, media technology, learning platforms, technology consulting, GPS farm mapping, Title Assist, satellite remote sensing, environmental assessments, water and air quality monitoring, waste management and remediation — from Ntangi Technologies.";
 
 export const metadata: Metadata = {
   title,

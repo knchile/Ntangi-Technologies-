@@ -21,7 +21,9 @@ export const projectTypes = [
   "GPS Farm Mapping",
   "Title Deed Assistance",
   "Satellite / Remote Sensing",
-  "Environmental Services",
+  "Environmental Assessment (ESPB / ESIS)",
+  "Water & Air Quality Monitoring",
+  "Waste Management & Remediation",
   "Event Ticketing",
   "Not sure yet",
 ] as const;

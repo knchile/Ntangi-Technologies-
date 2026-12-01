@@ -6,7 +6,8 @@ export type ServiceCategory =
   | "Learning Technology"
   | "Technology Consulting"
   | "Land & Farm Mapping"
-  | "Remote Sensing & Environment";
+  | "Remote Sensing & GIS"
+  | "Environmental Services";
 
 export type Service = {
   slug: string;
@@ -53,8 +54,12 @@ export const categories: { name: ServiceCategory; description: string; featuredO
     featuredOnHome: true,
   },
   {
-    name: "Remote Sensing & Environment",
-    description: "Satellite and GIS mapping for farms, mining licence areas and project sites: crop health, ground conditions and environmental baselines.",
+    name: "Remote Sensing & GIS",
+    description: "Satellite and GIS mapping for farms, mining licence areas and project sites: crop health, mineral indicators, land cover and change over time.",
+  },
+  {
+    name: "Environmental Services",
+    description: "Environmental assessments, water and air quality monitoring, waste management and remediation, carried out in line with the Environmental Management Act and ZEMA requirements.",
   },
 ];
 
@@ -269,7 +274,7 @@ export const services: Service[] = [
   },
   {
     slug: "remote-sensing",
-    category: "Remote Sensing & Environment",
+    category: "Remote Sensing & GIS",
     name: "Remote Sensing & GIS Mapping",
     headline: "See your land from space before you spend on the ground",
     dek: "We use satellite imagery and GIS to map crop health on farms and ground conditions on mining and exploration licence areas, delivered as clear maps, reports and GIS files.",
@@ -281,6 +286,7 @@ export const services: Service[] = [
     ],
     deliverables: [
       { title: "Crop health monitoring", description: "Satellite health maps of each field through the growing season, showing where crops are struggling." },
+      { title: "Satellite Mineral Study", description: "Satellite analysis of your farm or licence area for mineral indicators, faults and fractures, with ranked target zones showing where it is worth sampling on the ground." },
       { title: "Licence area mapping", description: "Geology indicators, access roads, water and land cover across your whole mining or exploration licence." },
       { title: "Land cover and change maps", description: "How your land has changed over the years: clearing, settlement, water and vegetation." },
       { title: "GIS files and reports", description: "Maps you can print, plus files your geologist, agronomist or consultant can open." },
@@ -290,23 +296,69 @@ export const services: Service[] = [
   },
   {
     slug: "environmental-services",
-    category: "Remote Sensing & Environment",
-    name: "Environmental Mapping & Compliance",
-    headline: "Environmental baselines and maps for projects that must answer to ZEMA",
-    dek: "Mining, agriculture and construction projects need to know their site before they build. We map your site's environmental baseline and prepare the paperwork for your ZEMA environmental assessment.",
+    category: "Environmental Services",
+    name: "Environmental Assessment & Compliance",
+    headline: "Environmental assessments and compliance for projects that answer to ZEMA",
+    dek: "Mining, agriculture, industry and construction projects must meet the Environmental Management Act and their ZEMA licence conditions. We assess your site, prepare the reports and keep your operation compliant.",
     problems: [
-      "Your mining or farm project needs an environmental assessment and you don't know where to start",
-      "Your consultant needs maps of the site, its water and its vegetation",
-      "You want to know the sensitive areas on your land before you clear or dig",
+      "Your project needs an environmental assessment under the 2026 EIA Regulations and you don't know where to start",
+      "Your ZEMA licence has conditions you need to monitor and report on",
+      "You want to know the sensitive areas on your land before you clear, dig or build",
+      "An inspection, audit or lender is asking for environmental records you don't have",
     ],
     deliverables: [
-      { title: "Environmental baseline maps", description: "Land cover, vegetation, rivers, wetlands and slopes across your site." },
-      { title: "Site sensitivity mapping", description: "Water bodies, wetlands and buffer zones to avoid, mapped before work starts." },
-      { title: "Land and water use planning", description: "Practical layouts for farms and project sites that protect water and soil." },
-      { title: "Environmental Project Briefs", description: "Our ZEMA registration is being finalised. Book now and we start your project brief as soon as it is confirmed." },
+      { title: "ESPB and ESIS reports", description: "Environmental and Social Project Briefs and Environmental and Social Impact Statements under the Environmental Impact Assessment Regulations, 2026. Our ZEMA registration is being finalised: book now and we start as soon as it is confirmed." },
+      { title: "Environmental Management Plans", description: "Practical plans for your operation, including decommissioning and closure plans." },
+      { title: "Compliance monitoring and audits", description: "Regular checks against your licence conditions, with reports ready for ZEMA." },
+      { title: "ZEMA licence support", description: "Help with applications and renewals for emissions, effluent, waste and other environmental licences." },
+      { title: "Baseline and sensitivity maps", description: "Land cover, vegetation, rivers, wetlands and buffer zones across your site, mapped before work starts." },
     ],
-    goodFor: ["Small-scale mining", "Large farms", "Developers", "Cooperatives"],
-    relatedSlugs: ["remote-sensing", "title-assist"],
+    goodFor: ["Mining and quarrying", "Large farms", "Industry and manufacturing", "Developers"],
+    relatedSlugs: ["environmental-monitoring", "waste-remediation", "remote-sensing"],
+  },
+  {
+    slug: "environmental-monitoring",
+    category: "Environmental Services",
+    name: "Water & Air Quality Monitoring",
+    headline: "Know what is in your water and air, and prove you are within the limits",
+    dek: "We sample and measure water and air around your operation, have samples tested by accredited laboratories, and report the results against ZEMA limits and Zambian standards.",
+    problems: [
+      "Your licence requires regular effluent, water or emissions monitoring",
+      "Neighbours or communities are complaining about dust, smell or dirty water",
+      "You need to know whether your borehole or river water is safe to use",
+      "You have no baseline to show conditions before your project started",
+    ],
+    deliverables: [
+      { title: "Water quality monitoring", description: "Sampling of rivers, dams, boreholes, wells and effluent, with on-site readings of pH, conductivity, dissolved solids, oxygen and turbidity." },
+      { title: "Laboratory analysis", description: "Metals, nutrients, microbiology and other parameters tested through accredited laboratories, with proper chain of custody." },
+      { title: "Air and dust monitoring", description: "Ambient air quality, particulate matter (PM10 and PM2.5) and dust deposition around mines, quarries and industrial sites." },
+      { title: "Noise surveys", description: "Noise level measurements at your boundary and nearby communities." },
+      { title: "Monitoring reports", description: "Results compared against ZEMA effluent and emission limits and Zambian standards, with clear recommendations." },
+    ],
+    goodFor: ["Mines and quarries", "Factories and processors", "Farms and irrigation schemes", "Water users and institutions"],
+    relatedSlugs: ["environmental-services", "waste-remediation"],
+  },
+  {
+    slug: "waste-remediation",
+    category: "Environmental Services",
+    name: "Waste Management & Remediation",
+    headline: "Manage your waste properly and bring damaged land back",
+    dek: "We help businesses and sites handle waste safely and within the law, and we assess, clean up and rehabilitate contaminated and degraded land.",
+    problems: [
+      "You don't know how much waste your site produces or where it should go",
+      "Oils, chemicals or hazardous waste are being stored or disposed of unsafely",
+      "Your mine, quarry or site has left damaged or contaminated land behind",
+      "You need a closure or rehabilitation plan before you can wind down an operation",
+    ],
+    deliverables: [
+      { title: "Waste audits and plans", description: "Waste streams measured and sorted, with a waste management plan for your site or institution." },
+      { title: "Waste collection and disposal", description: "Safe segregation, storage and disposal in line with ZEMA requirements. Our waste management licence application is in preparation." },
+      { title: "Hazardous waste guidance", description: "Handling and disposal of used oils, chemicals and other hazardous waste through licensed facilities." },
+      { title: "Contaminated land assessment", description: "Testing of soil and water to find out what is contaminated, how badly and where." },
+      { title: "Remediation and rehabilitation", description: "Clean-up plans, erosion control and revegetation of mined, quarried and degraded land, with monitoring until it recovers." },
+    ],
+    goodFor: ["Mines and quarries", "Workshops and fuel stations", "Factories", "Institutions and estates"],
+    relatedSlugs: ["environmental-services", "environmental-monitoring"],
   },
 ];
 

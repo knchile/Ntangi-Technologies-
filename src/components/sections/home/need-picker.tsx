@@ -84,8 +84,8 @@ const groups: Group[] = [
         icon: Satellite,
       },
       {
-        title: "ZEMA approval for my project",
-        detail: "Environmental baseline maps and project briefs for mining, farm and building projects.",
+        title: "Environmental compliance for my project",
+        detail: "ESPB and ESIS reports, water and air monitoring, waste management and remediation.",
         href: "/services/environmental-services",
         icon: Leaf,
       },

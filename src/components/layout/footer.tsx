@@ -94,7 +94,8 @@ export function Footer() {
 
         <div className="mt-14 flex flex-col gap-4 border-t border-white/10 pt-8 sm:flex-row sm:items-center sm:justify-between">
           <p className="text-xs text-green-100/50">
-            &copy; {new Date().getFullYear()} {siteConfig.name}, Lusaka, Zambia.
+            &copy; {new Date().getFullYear()} {siteConfig.name} · {siteConfig.contact.address} · Business Reg. No.{" "}
+            {siteConfig.registration.businessNumber}
           </p>
           <div className="flex gap-6">
             <Link href="/privacy" className="text-xs text-green-100/50 transition-colors hover:text-white">

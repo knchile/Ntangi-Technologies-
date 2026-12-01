@@ -75,6 +75,8 @@ const organizationSchema = {
   telephone: siteConfig.contact.phoneE164,
   address: {
     "@type": "PostalAddress",
+    streetAddress: "Ibex Hub 88 Complex, Main Street, Ibex",
+    addressLocality: "Lusaka",
     addressCountry: "ZM",
   },
   areaServed: "Africa",

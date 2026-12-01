@@ -5,10 +5,11 @@ import { SectionHeader } from "@/components/ui/section-header";
 import { CTASection } from "@/components/sections/cta-section";
 import { processSteps } from "@/lib/data/process";
 import { family } from "@/lib/data/family";
+import { siteConfig } from "@/lib/site-config";
 
 const title = "About Us";
 const description =
-  "Ntangi Technologies is a Zambian technology company: we build websites, apps and business systems, and run Ntangiversity, ZedTix and FarmMap.";
+  "Ntangi Technologies is a Lusaka-based company providing environmental services, GPS land mapping, satellite remote sensing and digital systems, and running Ntangiversity, ZedTix and FarmMap.";
 
 export const metadata: Metadata = {
   title,
@@ -42,12 +43,13 @@ export default function AboutPage() {
       <section className="bg-forest-950 text-white">
         <Container className="py-14 sm:py-20">
           <h1 className="max-w-3xl font-display text-4xl font-bold leading-[1.05] tracking-[-0.03em] text-balance sm:text-6xl">
-            One Zambian company behind the technology you use
+            Environmental, geospatial and digital solutions for Zambia
           </h1>
           <p className="mt-6 max-w-2xl text-lg leading-relaxed text-green-100/85 sm:text-xl">
-            Ntangi Technologies is a Lusaka-based technology company. We build websites, apps and business
-            systems for businesses and institutions, and we run our own platforms: Ntangiversity for online
-            learning, ZedTix for event ticketing and FarmMap for GPS farm mapping.
+            Ntangi Technologies is a Lusaka-based company that combines environmental science, field data
+            collection and technology. We help mines, farms, developers and businesses meet their environmental
+            obligations, understand their land and run better operations, and we run our own platforms:
+            Ntangiversity for online learning, ZedTix for event ticketing and FarmMap for GPS farm mapping.
           </p>
           <p className="mt-4 max-w-2xl text-lg leading-relaxed text-green-100/85 sm:text-xl">
             Running our own products every day keeps us honest about what it takes to make technology work for
@@ -83,6 +85,41 @@ export default function AboutPage() {
                 </Link>
               );
             })}
+          </div>
+        </Container>
+      </section>
+
+      <section className="border-t border-ink-200 py-16 sm:py-20">
+        <Container className="grid gap-10 lg:grid-cols-12 lg:gap-8">
+          <div className="lg:col-span-5">
+            <SectionHeader eyebrow="Leadership" title="Kusanta Ntangi Chilebe, Founder & CEO" />
+            <p className="mt-4 text-lg leading-relaxed text-ink-600">
+              Kusanta is an environmental scientist with field experience in the mining and public health
+              sectors. He holds a Bachelor of Environmental Studies from Mulungushi University and leads our
+              environmental, geospatial and digital work.
+            </p>
+          </div>
+          <div className="grid gap-6 lg:col-span-7">
+            <div className="rounded-lg border border-ink-200 p-6">
+              <h3 className="font-display text-base font-semibold text-ink-900">Environmental experience</h3>
+              <ul className="mt-3 space-y-2 text-sm leading-relaxed text-ink-600">
+                <li><span className="font-semibold text-ink-900">Environmental Officer, United Gypsum Mine:</span> environmental inspections, air quality monitoring, and disposal of used oils and hydrocarbons.</li>
+                <li><span className="font-semibold text-ink-900">Environmental Consultant, Virgo Environmental Consultancy:</span> environmental compliance and assessment projects.</li>
+                <li><span className="font-semibold text-ink-900">AIRS Zambia:</span> field coordination of indoor residual spraying operations, and monitoring and evaluation.</li>
+                <li><span className="font-semibold text-ink-900">Ntangi FarmMap:</span> GPS mapping of more than 60 farms for a cooperative in Mkushi.</li>
+              </ul>
+            </div>
+            <div className="rounded-lg border border-ink-200 p-6">
+              <h3 className="font-display text-base font-semibold text-ink-900">Company details</h3>
+              <dl className="mt-3 grid gap-x-6 gap-y-2 text-sm sm:grid-cols-[auto_1fr]">
+                <dt className="font-semibold text-ink-900">Business registration</dt>
+                <dd className="text-ink-600">No. {siteConfig.registration.businessNumber} ({siteConfig.registration.registeredBy}, {siteConfig.registration.registeredOn})</dd>
+                <dt className="font-semibold text-ink-900">Address</dt>
+                <dd className="text-ink-600">{siteConfig.contact.address}</dd>
+                <dt className="font-semibold text-ink-900">Contact</dt>
+                <dd className="text-ink-600">{siteConfig.contact.phoneDisplay} · {siteConfig.contact.email}</dd>
+              </dl>
+            </div>
           </div>
         </Container>
       </section>
