@@ -32,7 +32,7 @@ export async function POST(request: Request) {
         `Email: ${email}`,
         `Phone: ${phone}`,
         `What they need: ${need}`,
-        `Budget range: ${budget}`,
+        `Project size: ${budget}`,
         `Timeline: ${timeline}`,
         "",
         "Project description:",

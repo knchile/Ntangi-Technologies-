@@ -132,10 +132,10 @@ export function ProjectForm() {
       </Field>
 
       <div className="grid gap-5 sm:grid-cols-2">
-        <Field label="Budget range" htmlFor="budget" required error={errors.budget?.message}>
+        <Field label="Project size" htmlFor="budget" required error={errors.budget?.message}>
           <select id="budget" className={inputClass(!!errors.budget)} defaultValue="" {...register("budget")}>
             <option value="" disabled>
-              Select a range
+              Select a size
             </option>
             {budgetRanges.map((b) => (
               <option key={b} value={b}>

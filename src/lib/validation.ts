@@ -29,10 +29,9 @@ export const projectTypes = [
 ] as const;
 
 export const budgetRanges = [
-  "Under K20,000",
-  "K20,000 – K50,000",
-  "K50,000 – K150,000",
-  "K150,000+",
+  "Small project",
+  "Medium project",
+  "Large project",
   "Not sure yet",
 ] as const;
 
@@ -51,7 +50,7 @@ export const projectSchema = z.object({
   phone: z.string().trim().min(6, "Enter a valid phone number."),
   need: z.enum(projectTypes, { message: "Select what you need." }),
   description: z.string().trim().min(20, "Give us a bit more detail (at least 20 characters)."),
-  budget: z.enum(budgetRanges, { message: "Select a budget range." }),
+  budget: z.enum(budgetRanges, { message: "Select a project size." }),
   timeline: z.enum(timelines, { message: "Select a timeline." }),
 });
 
