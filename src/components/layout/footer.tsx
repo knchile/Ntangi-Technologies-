@@ -30,8 +30,8 @@ export function Footer() {
               </span>
             </Link>
             <p className="mt-5 max-w-sm text-sm leading-relaxed">
-              Ntangi Technologies is a Zambian technology company. We build websites, apps and business systems
-              for our clients, and we run Ntangiversity, ZedTix and FarmMap.
+              Ntangi Technologies is a Zambian company providing environmental services, GPS land mapping,
+              satellite remote sensing and digital systems, and we run Ntangiversity, ZedTix and FarmMap.
             </p>
             <ul className="mt-6 space-y-3">
               <li>
